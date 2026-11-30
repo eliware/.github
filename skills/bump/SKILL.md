@@ -1,6 +1,6 @@
 ---
 name: "\u0062ump"
-description: Prepare npm releases with dependency updates, a package version, release notes, tests, commits, pushes, and TagIt preflight.
+description: Prepare npm releases with dependency updates, repository metadata, Docs map entries, release notes, tests, commits, pushes, and TagIt preflight.
 ---
 
 # Prepare an npm release
@@ -31,6 +31,23 @@ Use semantic versions in `MAJOR.MINOR.PATCH` format. Let `T` be the latest stabl
 - If the target sorts lower than `T`, stop and describe the conflict before changing the version.
 - Report `T`, `E`, and the target version in the final summary.
 
+## Update repository metadata
+
+1. Read `/eliware/docs/AGENTS.md` and inspect the Docs repository's Git status.
+2. Find this repository's entry in `/eliware/docs/repo-map.yaml` by its repository name and `package.json` `eliware.id`.
+3. Set the entry's `version.released` to `T`, the latest stable Git tag.
+4. Set the entry's `version.development` to the version in `package.json`.
+5. Set the entry's `stage` to `development`.
+6. Compare the entry's description and keywords with `package.json`.
+7. When repository purpose or features changed, update `package.json` description and keywords to match maintained files and behavior.
+8. When package description or keywords changed, update the Docs entry and README text to match.
+9. Keep README description text equal to `package.json` description.
+10. Update README claims when a keyword change makes them incomplete or inaccurate.
+11. Preserve unrelated Docs repository changes. Stage only this repository's map entry.
+12. Run `npm run validate` and `npm test` in the Docs repository.
+13. Commit and push the Docs map update separately from this repository's release commit.
+14. If the Docs map entry is missing or its changes cannot be separated safely, stop and report the blocker.
+
 ## Refresh release notes
 
 1. Restore `RELEASE_NOTES.md` to its contents at `T`. Follow the repository's heading and date format.
@@ -40,19 +57,19 @@ Use semantic versions in `MAJOR.MINOR.PATCH` format. Let `T` be the latest stabl
 
 ## Test and fix
 
-1. Run `npm test` after dependency updates and after you update `RELEASE_NOTES.md`.
+1. Run `npm test` after dependency and metadata updates and after you update `RELEASE_NOTES.md`.
 2. If tests fail, read their output. Fix issues caused by updated dependencies or new `eliware/test` requirements. Follow fixes described by the test output.
 3. After each fix, run `npm test` again. Continue until tests pass or the failure lacks a safe, evidence-based fix.
 4. Do not commit or push while `npm test` fails.
 
 ## Commit, push, and preflight
 
-1. After tests pass, stage the package manifest, lockfile, release notes, and related fixes. Keep unrelated changes unstaged.
+1. After tests pass, stage the package manifest, lockfile, README, release notes, and related fixes. Keep unrelated changes unstaged.
 2. Create a commit that follows the repository's message style. Push the current branch.
 3. Run `tagit preflight`. It runs tests and checks CI. Do not check CI separately when preflight succeeds.
 4. If preflight reports a CI failure, inspect the CI logs. Fix the cause, run `npm test`, commit and push the fix, then run preflight again.
 5. Continue when each failure has an actionable fix. If CI fails externally, logs are unavailable, or the same failure repeats, stop and report the blocker.
-6. Summarize the target version, dependency updates, test result, commit and push result, and preflight result.
+6. Summarize the target version, dependency updates, Docs map and metadata updates, test result, commit and push results, and preflight result.
 
 ## Release restrictions
 
