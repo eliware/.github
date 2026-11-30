@@ -20,7 +20,7 @@ Eliware organization-wide GitHub community health files and profile.
 
 ## Features
 
-This repository supplies shared GitHub community health files and the Eliware organization profile.
+This repository provides a release checklist template and the public Eliware organization profile.
 
 ## Requirements
 
@@ -32,7 +32,7 @@ Run `npm ci` from the repository root.
 
 ## Usage
 
-Read the [shared files guide](docs/shared-github-files.md) to learn how GitHub uses these files.
+Read the [shared files guide](docs/shared-github-files.md) to learn how GitHub uses these defaults.
 Read the [documentation index](docs/README.md) for maintained user guides.
 Read [repository specifications](specs/README.md) for this repository's directives.
 Read [release notes](RELEASE_NOTES.md) for changes by version.

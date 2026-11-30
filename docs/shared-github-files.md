@@ -10,6 +10,7 @@ GitHub can use these defaults for repositories with any visibility.
 The `.github` repository itself must remain public.
 
 GitHub does not copy default files into target repositories or their clones.
+Commit shared file changes to this repository's default branch before target repositories use them.
 Each target repository owns its project rules, code, and settings.
 
 ## Available files
@@ -49,10 +50,11 @@ The checklist does not grant release or deployment authorization.
 1. Open the target repository's issue chooser.
 2. Select the release checklist when GitHub offers it.
 3. Set the issue type to Release when GitHub offers issue types.
-4. Record the repository, project owner, version, target, and release scope.
-5. Record the full candidate commit and project check results.
-6. Keep inspection and publication fields with their listed owners.
-7. Follow your organization's release process for roles, approval, and handoff.
+4. Include the release version in the issue title.
+5. Record the repository, project owner, version, target branch, and release scope.
+6. Record the full candidate commit and project check results.
+7. Keep inspection and publication fields with their listed owners.
+8. Follow your organization's release process for roles, approval, and handoff.
 
 For a GHCR release, the checklist asks DevOps to open and link a separate GitOps issue.
 Include the source SHA, image digest, image pin, and deployment request.
