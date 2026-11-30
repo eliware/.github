@@ -7,6 +7,12 @@ description: Prepare npm releases with dependency updates, repository metadata, 
 
 Use this skill only when the user invokes `$bump` or requests this skill by name.
 
+## Preserve pending changes
+
+Check for `/eliware/docs/eliware-test.lock` before changing files. If the file exists, make the planned Docs map edits and run `npm run validate` in Docs only. Keep all task changes uncommitted. Do not run `npm test`, commit, push, or run `tagit preflight`. Continue only with steps that do not require those actions.
+
+If the file does not exist, preserve all existing uncommitted Docs changes. Include those changes with the Docs map edit in the Docs commit.
+
 ## Inspect the repository
 
 1. Confirm that the repository has `package.json`, an npm lockfile, and the `tagit` command. Read repository instructions and inspect Git status.
@@ -47,10 +53,10 @@ Set the top-level `version` in `specs/directives.yaml` to the target package ver
 8. When package description or keywords changed, update the Docs entry and README text to match.
 9. Keep README description text equal to `package.json` description.
 10. Update README claims when a keyword change makes them incomplete or inaccurate.
-11. Preserve unrelated Docs repository changes. Stage only this repository's map entry.
+11. Preserve existing Docs repository changes and include them with this repository's map edit in the Docs commit.
 12. Run `npm run validate` and `npm test` in the Docs repository.
 13. Commit and push the Docs map update separately from this repository's release commit.
-14. If the Docs map entry is missing or its changes cannot be separated safely, stop and report the blocker.
+14. If the Docs map entry is missing, stop and report the blocker.
 
 ## Refresh release notes
 
