@@ -1,6 +1,6 @@
 {
   "name": "@eliware/.github",
-  "version": "15.2.0",
+  "version": "16.0.0",
   "type": "module",
   "description": "Eliware organization-wide GitHub community health files and profile.",
   "keywords": [
@@ -17,14 +17,13 @@
     "lint": "eliware-test --lint",
     "audit": "eliware-test --audit",
     "format": "eliware-test --format",
-    "format:check": "eliware-test --format-check",
-    "validate:skills": "node scripts/skill_validator.mjs"
+    "format:check": "eliware-test --format-check"
   },
   "engines": {
     "node": ">=26"
   },
   "devDependencies": {
-    "@eliware/test": "^15.2.0",
+    "@eliware/test": "^16.0.0",
     "yaml": "^2.9.1"
   },
   "jest": {
@@ -76,7 +75,9 @@
   "eliware": {
     "id": "E-1",
     "apply": [
-      "general"
+      "general",
+      "workspace",
+      "private"
     ]
   }
 }

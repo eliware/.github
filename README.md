@@ -1,6 +1,6 @@
 # [![eliware.org](https://eliware.org/logos/brand.png)](https://discord.gg/M6aTR9eTwN)
 
-## @eliware/.github [![License](https://img.shields.io/github/license/eliware/.github)](https://github.com/eliware/.github/blob/main/LICENSE) [![CI](https://github.com/eliware/.github/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/.github/actions/workflows/ci.yaml)
+## @eliware/.github [![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/eliware/.github/blob/main/LICENSE) [![CI](https://github.com/eliware/.github/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/.github/actions/workflows/ci.yaml)
 
 Eliware organization-wide GitHub community health files and profile.
 
@@ -14,6 +14,9 @@ Eliware organization-wide GitHub community health files and profile.
 - [Testing](#testing)
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
+- [Skills](#skills)
+- [Communication](#communication)
+- [Recovery](#recovery)
 - [Support](#support)
 - [Links](#links)
 - [License](#license)
@@ -55,7 +58,19 @@ If a check fails, read the reported rule and file.
 
 ## Security
 
-Keep credentials, secrets, private data, and runtime state out of Git.
+Keep credentials, secrets, private data, and runtime state out of Git. The repository is public, but `package.json` sets `private` to `true`, so npm does not publish this package.
+
+## Skills
+
+Use the repository skills in the `skills/` directory for their stated tasks. Read each skill before you follow its instructions.
+
+## Communication
+
+Use repository issues for public questions, bug reports, and work requests. Use the Eliware Discord community for general discussion.
+
+## Recovery
+
+If a task fails, read the reported error and follow its skill or validation instructions. Report unresolved problems in a repository issue.
 
 ## Support
 

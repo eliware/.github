@@ -34,3 +34,11 @@ Keep credentials, secrets, private data, runtime state, and machine-specific sta
 ## Changes
 
 Keep changes in this repository's scope.
+
+## Workspace
+
+Maintain shared GitHub community health files and the public organization profile. Keep project-specific rules in each target repository. Use the skills listed in [README.md](README.md) to guide repository tasks. Follow the linked skill instructions and verify their stated results.
+
+## Private distribution
+
+Keep `package.json` set to `private: true`. The GitHub repository is public, but this package is not published to npm. Keep publication credentials and private data out of this repository.

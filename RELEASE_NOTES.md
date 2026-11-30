@@ -1,5 +1,20 @@
 # Release Notes
 
+## 16.0.0 — 2026-11-30
+
+### Added
+
+- Add the documentation skill for end-user guidance.
+- Remove repository-local handoff skills for DBA, DevOps, GitOps, Marketing, and QA.
+
+### Changed
+
+- Add directions to set Docs map versions and stage for each release.
+- Match package descriptions, keywords, and README claims when repository purpose changes.
+- Update the checklist skill to use the shared release checklist path.
+- Clarify when shared files become available and what to include in release checklist issues.
+- Set the package version and update `@eliware/test` to 16.0.0. Refresh the dependency lockfile.
+
 ## 15.2.0 — 2026-11-24
 
 ### Added
