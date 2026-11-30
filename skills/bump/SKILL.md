@@ -31,6 +31,10 @@ Use semantic versions in `MAJOR.MINOR.PATCH` format. Let `T` be the latest stabl
 - If the target sorts lower than `T`, stop and describe the conflict before changing the version.
 - Report `T`, `E`, and the target version in the final summary.
 
+## Update specification version
+
+Set the top-level `version` in `specs/directives.yaml` to the target package version's `MAJOR.MINOR` value. For example, use `16.0` for package version `16.0.0`.
+
 ## Update repository metadata
 
 1. Read `/eliware/docs/AGENTS.md` and inspect the Docs repository's Git status.
