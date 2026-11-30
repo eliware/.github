@@ -10,7 +10,7 @@ Use this skill only when the user explicitly invokes $checklist or asks to use t
 ## Create the issue
 
 1. Read repository instructions and inspect Git status. Identify the GitHub repository, repository name, package name, current release version, target branch, and full candidate commit SHA.
-2. Read '.github/ISSUE_TEMPLATE/release-checklist.yml'. Use that issue format and its exact field labels and choices. If the file is unavailable, stop and report the problem.
+2. Read '/eliware/.github/.github/ISSUE_TEMPLATE/release-checklist.yml'. Use that issue format and its exact field labels and choices. If the file is unavailable, stop and report the problem.
 3. Open a new issue in the current repository. Include the release version in the title. Set the issue type to Release and verify the type.
 4. Set Project owner to eliware/<repo-name>, using the current repository's name.
 5. Preserve the format's scope and release gates. Keep the issue open for Operations to complete later.
