@@ -1,12 +1,16 @@
 ---
 name: documentation
-description: Maintain end-user documentation in docs/ and remove non-required content from AGENTS.md and README.md.
+description: Maintain accurate end-user documentation in a repository.
 ---
 
-# Documentation
+# Update documentation
 
-Ensure docs/ contains comprehensive and accurate end-user documentation.
+Use this skill when Eli invokes `$documentation` or asks for documentation work.
 
-When @eliware/test/specs/conventions do not require content, remove it from AGENTS.md and README.md files.
+At the start, set this repository's `stage` to `finalization` in `../docs/repo-map.yaml` if the current stage differs. Identify the entry by repository name and `package.json` `eliware.id`. Run `npm run validate` and `npm test` from Docs after editing the map.
 
-Run `npm test`, then commit the changes.
+Read repository instructions and current documentation. Keep documentation accurate, concise, and aligned with current behavior. Remove redundant guidance from `AGENTS.md` and `README.md` when no convention requires it. Preserve unrelated changes.
+
+Run the repository's required documentation checks. Fix issues caused by the changes.
+
+Keep the Docs map stage at `finalization` when the work is complete. Run `npm run validate` and `npm test` from Docs after a stage change. Report changed files and checks.

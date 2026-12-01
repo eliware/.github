@@ -1,10 +1,10 @@
 ---
 name: issues
-description: List open issues in the current GitHub repository with the GitHub CLI.
+description: List open issues in the current GitHub repository with GitHub CLI.
 ---
 
-# Check open issues
+# List open issues
 
-Use this skill only when the user explicitly invokes $issues or asks to use the issues skill.
+Use this skill when Eli invokes `$issues` or asks for the issues skill.
 
-Run `gh issue list --state open` in the current repository. Report the open issues that the command returns. Do not change issues or repository files.
+Run `gh issue list --state open` in the current repository. Report the issues returned by the command. This skill only lists issues. Do not edit issues or files. Do not change the Docs repo map.

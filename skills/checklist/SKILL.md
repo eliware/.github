@@ -1,57 +1,32 @@
 ---
 name: checklist
-description: Prepare a release checklist issue with project proof and set its status for Marketing inspection.
+description: Open a project release checklist and record verified readiness proof.
 ---
 
-# Create the release checklist issue
+# Open a release checklist
 
-Use this skill only when the user explicitly invokes $checklist or asks to use the checklist skill.
+Use this skill when the project dev agent opens a release checklist at Eli's direction.
 
-## Preserve pending changes
+## Prepare the issue
 
-Check for `/eliware/docs/eliware-test.lock` before changing files. If the file exists, make the planned Docs map edit and run `npm run validate` in Docs only. Keep all task changes uncommitted. Do not run `npm test`, commit, push, or run `tagit preflight`. Continue only with steps that do not require those actions.
+Read the project instructions, inspect Git status, and confirm the repository, package, version, target branch, scope, and applicable profiles.
 
-If the file does not exist, preserve all existing uncommitted Docs changes. Include them with the Docs map edit in the Docs commit.
+Open one release checklist issue in the project repository. The project dev agent owns the issue. Use the [release checklist template](../../.github/ISSUE_TEMPLATE/release-checklist.yml).
 
-## Create the issue
+Set the title to include the release version. Set the project owner to `eliware/<repository>`.
 
-1. Read repository instructions and inspect Git status. Identify the GitHub repository, repository name, package name, current release version, target branch, and full candidate commit SHA.
-2. Read '/eliware/.github/.github/ISSUE_TEMPLATE/release-checklist.yml'. Use that issue format and its exact field labels and choices. If the file is unavailable, stop and report the problem.
-3. Open a new issue in the current repository. Include the release version in the title. Set the issue type to Release and verify the type.
-4. Set Project owner to eliware/<repo-name>, using the current repository's name.
-5. Preserve the format's scope and release gates. Keep the issue open for Operations to complete later.
+Keep the candidate SHA empty until project checks pass. Then record the full pushed SHA and update it after every candidate change.
+
+Remove the DBA section when `database` is missing from `package.json` `eliware.apply`. Remove GitOps when `ghcr-published` is missing. Do not mark removed steps as not applicable.
 
 ## Record project readiness
 
-1. Verify each project readiness item from repository proof and the current task context. Mark a checkbox only when proof supports it.
-2. Record that Eli confirmed 'codescope refactor' and 'codescope all' passed. Attribute this confirmation to Eli. Do not rerun both commands solely for this issue.
-3. Include the passed 'npm test', CI, and 'tagit preflight' proof. Record the full candidate SHA and link to the CI run when available.
-4. If proof is missing, run the related check when the current environment supports it. Do not mark a check complete when it fails or remains unverified.
-5. Record dependency, documentation, issue check, release notes, Codescope, test, CI, and TagIt results in Project readiness records.
-6. Mark the issue prepared for Marketing inspection only after all readiness checks pass. If a check is incomplete, list the blocker and keep the issue unprepared.
+Mark a check complete only when the issue links proof for the current candidate. Record project issues, required documentation, refactoring, CodeScope, `npm test`, CI, and TagIt preflight results.
 
-## Record Marketing and QA conditions
+If a check fails, record the blocker and keep the issue open. Eli coordinates the required reviews. Do not route work through the COO.
 
-1. Keep Marketing inspection checkboxes incomplete. State that the issue is prepared for Marketing inspection.
-2. Keep QA inspection incomplete until QA records its result for the same full candidate SHA.
-3. Record that Eli approves the release only if both Marketing and QA pass. Use this as conditional approval.
-4. Do not mark publication authorization or publication complete. This issue does not authorize publication or deployment.
-5. Add the candidate SHA, proof links, check results, and any blocker links to their matching format fields.
-6. Verify the saved issue's type, project owner, title, candidate SHA, readiness checks, and inspection conditions. Report the issue link and any missing proof.
+After project readiness passes, match the Docs repo-map entry by repository name and `package.json` `eliware.id`. Set `stage` to `dba` when `database` applies. If it does not, set it to `marketing`.
 
-If GitHub issue creation or issue type assignment is unavailable, do not claim that the issue was created or typed. Report the blocker.
+Preserve other map entries and edits. Run `npm run validate` and `npm test` from Docs after the map change.
 
-## Set the Docs stage
-
-1. If readiness checks fail, do not change the Docs stage. Report the blocker.
-2. Read `/eliware/docs/AGENTS.md` and inspect the Docs Git status. Preserve unrelated changes.
-3. Find this repository's entry in `/eliware/docs/repo-map.yaml` by repository name and package `eliware.id`.
-4. Read this repository's `package.json` profile list. Set the entry's `stage` to `dba` when it includes `database`.
-5. If the profile list does not include `database`, set the entry's `stage` to `marketing`.
-6. Run `npm run validate` and `npm test` in `/eliware/docs`.
-7. Commit the preserved Docs changes with this repository's map entry, then push the Docs branch.
-8. If the entry is missing or Docs checks fail, stop and report the blocker.
-
-## Release restrictions
-
-Do not create or push Git tags. Do not publish container images. Do not run 'tagit release'.
+Keep the checklist open for DBA, Marketing, QA, and release work. Report the issue link, candidate SHA, map stage, and remaining checks to Eli.

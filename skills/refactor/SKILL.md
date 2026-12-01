@@ -1,55 +1,24 @@
 ---
 name: refactor
-description: Run Codescope refactoring recommendations and apply actionable changes with a full npm test and commit between runs.
+description: Apply actionable Codescope refactoring findings, then move the repository to the Codescope stage.
 ---
 
-# Apply Codescope refactoring
+# Refactor a repository
 
-Use this skill only when the user explicitly invokes $refactor or asks to use the refactor skill.
+Use this skill when Eli invokes `$refactor` or asks for the refactor skill.
 
-## Preserve pending changes
+## Start
 
-Check for `/eliware/docs/eliware-test.lock` before changing files. If the file exists, make the planned Docs map edits and run `npm run validate` in Docs only. Keep all task changes uncommitted. Do not run `npm test`, commit, push, or run `tagit preflight`. Continue only with steps that do not require those actions.
+Read repository instructions and inspect Git status. Preserve unrelated changes. Set this repository's `stage` to `refactoring` in `../docs/repo-map.yaml`. The map schema uses `refactoring` for this stage.
 
-If the file does not exist, preserve all existing uncommitted Docs changes. Include those changes with each Docs map edit in its Docs commit.
+Identify the entry by repository name and `package.json` `eliware.id`. Change no other entry. Run `npm run validate` from Docs.
 
-## Mark the repository as refactoring
+## Refactor
 
-1. Read instructions and inspect Git status in this repository and `/eliware/docs`. Preserve unrelated changes in both repositories.
-2. Find this repository's entry in `/eliware/docs/repo-map.yaml` by its repository name and package `eliware.id`.
-3. Set only this entry's `stage` to `refactoring`.
-4. Run `npm run validate` and `npm test` in `/eliware/docs`.
-5. Commit the preserved Docs changes with this repository's map entry, then push the Docs branch.
-6. If the entry is missing or Docs checks fail, stop and report the issue.
+Run `codescope refactor`. Inspect each result and fix actionable items in scope. Run `npm test` after each iteration and commit that iteration after tests pass. Repeat until no actionable result remains or no safe fix remains.
 
-## Run the refactoring loop
+Push the refactor changes and run `tagit preflight` when TagIt applies. Fix actionable failures, then test, commit, push, and rerun preflight. Do not publish packages or images.
 
-1. Run `codescope refactor` in this repository.
-2. Inspect every result. Apply each actionable recommendation without changing unrelated code.
-3. If no findings are actionable, stop the loop and report that result.
-4. After each iteration, run `npm test`. Fix related failures and rerun the test command.
-5. After tests pass, commit only that iteration's refactoring changes.
-6. Run `codescope refactor` again only after the previous iteration passes tests and has a commit.
-7. Continue until Codescope reports no actionable findings or no safe changes remain.
+## Complete
 
-## Verify and publish the refactoring
-
-1. Push this repository's refactoring commits after the loop finishes.
-2. Run `tagit preflight`. Fix actionable failures, then commit, push, and rerun preflight.
-3. If this repository builds a container app, build its image in Docker Engine and run a local container smoke test.
-4. If this repository is an npm package, run `npm pack`, install the tarball in a clean temporary consumer, and run its smoke test.
-5. If the package has both artifact types, smoke test both. Do not publish packages or container images.
-6. If a required smoke test fails, fix the cause, commit, push, and rerun preflight and the smoke test.
-7. Do not update the Docs stage until preflight and all applicable smoke tests pass.
-
-## Set the repository stage to Codescope
-
-1. Set this repository's `stage` to `codescope` in its `/eliware/docs/repo-map.yaml` entry.
-2. Run `npm run validate` and `npm test` in `/eliware/docs`.
-3. Commit the preserved Docs changes with this repository's map entry, then push the Docs branch.
-4. If Docs checks fail, fix the map entry and rerun both checks before committing and pushing.
-5. Report the findings, changes, test results, smoke tests, and commits.
-
-## Release restrictions
-
-Do not create or push Git tags. Do not publish container images. Do not run 'tagit release'.
+After refactoring and required checks pass, set this repository's Docs map stage to `codescope`. Preserve unrelated map changes. Run `npm run validate` and `npm test` from Docs. Report the results, changes, checks, and blockers.

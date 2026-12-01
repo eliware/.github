@@ -1,25 +1,16 @@
 ---
 name: release-notes
-description: Write release notes from the previous Git tag, run npm tests, commit and push the release notes, and run TagIt preflight.
+description: Write accurate release notes from changes since the latest stable Git tag.
 ---
 
-# Prepare release notes
+# Update release notes
 
-Use this skill only when the user explicitly invokes $release-notes or asks to use the release notes skill.
+Use this skill when Eli invokes `$release-notes` or asks for release notes work.
 
-1. Read repository instructions and inspect Git status. Preserve changes outside RELEASE_NOTES.md.
-2. Identify the latest stable release tag. Use that tag as the previous release.
-3. Restore RELEASE_NOTES.md to its contents at that tag. Follow the existing section format.
-4. Run 'tagit notes'. Inspect its output and compare it with the Git history and changes since the tag.
-5. Update RELEASE_NOTES.md with today's local date and every change since the tag. Do not change unrelated files.
-6. Run 'npm test'. If tests fail, inspect the results and fix release-related problems. Rerun the full test command until it passes or a safe fix is unavailable.
-7. After tests pass, commit the release notes and any related fixes. Use the repository's commit message style.
-8. Push the commit to the current branch.
-9. Run 'tagit preflight' after the push. Report its test and CI results.
-10. Do not publish an npm package unless the user asks.
+At the start, set this repository's `stage` to `finalization` in `../docs/repo-map.yaml` if the current stage differs. Identify the entry by repository name and `package.json` `eliware.id`. Run `npm run validate` and `npm test` from Docs after editing the map.
 
-If a required command, tag, or release notes file is unavailable, stop and report the blocker. Do not commit or push while tests fail.
+Read repository instructions and inspect Git status. Find the latest stable tag. Restore `RELEASE_NOTES.md` from that tag, run `tagit notes`, and compare the output with Git history. Add all changes since the tag with today's date and the existing format. Preserve unrelated changes. Stop if the tagged notes file is missing.
 
-## Release restrictions
+Run `npm test`. Fix release-note related failures and rerun the test. Commit and push the notes after required checks pass. Run `tagit preflight` when TagIt applies. Do not publish a package unless Eli asks.
 
-Do not create or push Git tags. Do not publish container images. Do not run 'tagit release'.
+Keep the Docs map stage at `finalization` when the work is complete. Run `npm run validate` and `npm test` from Docs after a stage change. Report the tag, notes changes, checks, and blockers.
