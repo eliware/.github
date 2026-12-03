@@ -9,6 +9,7 @@
 
 ### Changed
 
+- Limit CodeScope runs to the refactor and CodeScope skills, and record their inspected SHAs in release checklists.
 - Add directions to set Docs map versions and stage for each release.
 - Match package descriptions, keywords, and README claims when repository purpose changes.
 - Update the checklist skill to use the shared release checklist path.

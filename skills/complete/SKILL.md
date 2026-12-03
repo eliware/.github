@@ -11,6 +11,8 @@ Use this skill when Eli invokes `$complete` or asks for the complete skill.
 
 Read repository instructions and inspect Git status. Preserve unrelated changes. Read the assigned issues and confirm that they apply to this repository.
 
+Do not run CodeScope during this skill. Run CodeScope only when Eli invokes `$refactor` or `$codescope`.
+
 For npm packages, compare the latest stable Git tag with `package.json`'s version before proceeding. Ignore a leading `v` in the tag. If the versions match, stop and direct Eli to use `$bump` first.
 
 ## Complete and verify

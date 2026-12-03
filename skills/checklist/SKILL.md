@@ -21,7 +21,9 @@ Remove the DBA section when `database` is missing from `package.json` `eliware.a
 
 ## Record project readiness
 
-Mark a check complete only when the issue links proof for the current candidate. Record project issues, required documentation, refactoring, CodeScope, `npm test`, CI, and TagIt preflight results.
+Mark each candidate-specific check complete only when the issue links proof for the current candidate. Record project issues, required documentation, refactoring, CodeScope, `npm test`, CI, and TagIt preflight results. Record the full SHAs inspected by the final `codescope refactor` and `codescope all` runs, with each result. Those CodeScope runs can use commits before the release candidate.
+
+Do not run or rerun CodeScope during checklist work. Use the run results from the `$refactor` and `$codescope` skills. If one run or its SHA is missing, mark that proof unverified and report the missing proof to Eli.
 
 If a check fails, record the blocker and keep the issue open. Eli coordinates the required reviews. Do not route work through the COO.
 

@@ -44,8 +44,8 @@ body:
     id: project-records
     attributes:
       label: Project records
-      description: Link the current candidate, project checks, and any blocker issues.
-      placeholder: Record the current SHA, results, and issue links.
+      description: Link the current candidate, project checks, CodeScope run SHAs and results, and blocker issues.
+      placeholder: Record the current SHA, final refactor and CodeScope inspected SHAs and results, other checks, and issue links.
     validations:
       required: true
 
