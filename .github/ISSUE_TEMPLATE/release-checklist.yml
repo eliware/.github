@@ -73,7 +73,7 @@ body:
       description: Eli starts Marketing after project readiness and required DBA sign-off.
       options:
         - label: Inspect public presentation, Markdown links, and package metadata.
-        - label: Match package, Docs map, and README source values.
+        - label: Match package, `repo_map` database, and README source values.
         - label: Sync and verify GitHub and Discord metadata.
         - label: Record the result for the current candidate SHA and link blockers.
 
@@ -114,7 +114,7 @@ body:
         - label: Eli authorized publication for this repository, version, and candidate SHA.
         - label: "`tagit release` and `tagit release-wait` succeeded."
         - label: Record the release tag, commit, workflows, and artifact results.
-        - label: Update the Docs map released version and release stage.
+        - label: Update the `repo_map` database released version and release stage.
 
   - type: textarea
     id: publication-records
@@ -133,7 +133,7 @@ body:
       options:
         - label: Record the released image digest and Eli's approval for the GitOps change.
         - label: Deploy the image by digest and pass workload and Argo CD checks.
-        - label: Record the GitOps commit, digest, rollout result, and Docs map stage.
+        - label: Record the GitOps commit, digest, rollout result, and `repo_map` stage.
 
   - type: textarea
     id: deployment-records
@@ -148,6 +148,7 @@ body:
     attributes:
       value: >-
         Keep this issue open while a required check or blocker remains. For GHCR releases, GitOps
-        updates the Docs map stage to `complete`, records deployment results, and closes this issue.
+        updates the `repo_map` stage to `complete`, records deployment results, and closes this
+        issue.
         For other releases, DevOps sets the stage to `complete`, records publication results, and
         closes this issue.

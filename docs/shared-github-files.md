@@ -47,7 +47,8 @@ GitHub then uses the target repository's templates rather than this repository's
 Use the [release checklist](../.github/ISSUE_TEMPLATE/release-checklist.yml) to record one release candidate.
 The project's development agent opens and owns the issue. Eli directs the workflow.
 The checklist does not authorize publication or deployment.
-The Docs map stores each repository's released version, development version, and workflow stage.
+The MySQL `repo_map` database stores each repository's released version, development version, and workflow stage.
+Use the `$repo-map` skill to find and update a repository record.
 
 1. Open the target repository's issue chooser.
 2. Select the release checklist when GitHub offers it.
@@ -61,14 +62,14 @@ The Docs map stores each repository's released version, development version, and
 10. Start QA after Marketing passes the same candidate SHA.
 11. Publish only after Eli authorizes the exact repository, version, candidate, and release action.
 12. Record the release tag, commit, workflow results, and artifact results.
-13. Update the Docs map with the released version and release stage.
+13. Use `$repo-map` to update the released version and release stage in the `repo_map` database.
 
 Keep the GitOps section only when the package has the `ghcr-published` profile.
 For GHCR releases, record the image digest and Eli's approval for the GitOps change.
-Deploy by digest and record the GitOps commit, checks, rollout result, and Docs map stage.
+Deploy by digest and record the GitOps commit, checks, rollout result, and `repo_map` stage.
 
 Keep the issue open while a required check or blocker remains.
-For GHCR releases, GitOps records deployment results, sets the Docs map stage to `complete`, and closes the issue.
+For GHCR releases, GitOps records deployment results, sets the `repo_map` stage to `complete`, and closes the issue.
 For other releases, DevOps records publication results, sets the stage to `complete`, and closes the issue.
 
 If GitHub does not offer the checklist, check for templates or template configuration in the target repository.
