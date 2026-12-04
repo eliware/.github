@@ -98,7 +98,7 @@ Store one exemption in `exemptions`. Store path limits in `exemption_paths`. Sto
 Add a path-based exemption and its path in one transaction:
 
 ```sh
-mysql -D repo_map -e "START TRANSACTION; INSERT INTO exemptions (repository_id, rule_id, reason, approver, created_at, expires_at) VALUES (11, 'E-0.1.0.1.4.0', 'Keep the complete repository inventory in the map.', 'Eli', UTC_TIMESTAMP(), NULL); SET @exemption_id = LAST_INSERT_ID(); INSERT INTO exemption_paths (exemption_id, path) VALUES (@exemption_id, 'repo-map.yaml'); COMMIT;"
+mysql -D repo_map -e "START TRANSACTION; INSERT INTO exemptions (repository_id, rule_id, reason, approver, created_at, expires_at) VALUES (1, 'E-0.1.0.1.4.0', 'Preserve the approved shared guide without edits.', 'Eli', UTC_TIMESTAMP(), NULL); SET @exemption_id = LAST_INSERT_ID(); INSERT INTO exemption_paths (exemption_id, path) VALUES (@exemption_id, 'docs/README.md'); COMMIT;"
 ```
 
 The exemption `created_at` field records its approval time. Set `expires_at` to a UTC timestamp or `NULL` when approval has no end date.
