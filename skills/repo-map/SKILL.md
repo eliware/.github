@@ -84,8 +84,6 @@ Replace a repository's profiles in one transaction:
 mysql -D repo_map -e "START TRANSACTION; DELETE FROM repository_profiles WHERE repository_id = 200; INSERT INTO repository_profiles (repository_id, profile) VALUES (200, 'general'), (200, 'library'), (200, 'npm-published'); COMMIT;"
 ```
 
-Do not add `documentation` or `mcp-server`. Those profiles were removed from the allowed list.
-
 ## Update dependencies
 
 Store dependencies as links between integer repository IDs. Resolve both IDs by repository name before adding a link:
