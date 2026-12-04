@@ -19,6 +19,23 @@ mysql -D repo_map -e "SELECT id, repository, stage FROM repositories ORDER BY id
 
 Use integer repository IDs without the `E-` prefix. Find an ID by its full repository name before you update a record.
 
+## Run SQL from PowerShell
+
+When you run SQL from PowerShell, use a single-quoted here-string for queries with quotes, backticks, or multiple statements:
+
+```powershell
+$sql = @'
+SELECT id, repository
+FROM repositories
+WHERE repository = 'eliware/discord';
+'@
+$sql | mysql -D repo_map
+```
+
+Do not embed SQL backticks inside a PowerShell double-quoted command. PowerShell treats backticks as escape characters.
+
+After an SQL error, inspect the affected tables. Earlier DDL statements may have succeeded before a later statement failed.
+
 ## Update repository fields
 
 Update a stage with the repository ID and full name:
@@ -113,6 +130,8 @@ mysql -D repo_map -e "UPDATE exemptions SET expires_at = '2027-12-31 23:59:59' W
 
 ## Run multiple queries
 
-Put related SQL statements in one `mysql -D repo_map -e` command. Put the statements between `START TRANSACTION` and `COMMIT` so the changes apply together.
+For related data changes, put the SQL statements in one `mysql -D repo_map -e` command. Put the statements between `START TRANSACTION` and `COMMIT` so the changes apply together.
+
+Schema changes such as `ALTER TABLE` can commit automatically. Run each schema change separately and verify it before continuing.
 
 Check the affected rows after an update. When the connection closes before `COMMIT`, MySQL discards uncommitted changes.
