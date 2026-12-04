@@ -1,21 +1,22 @@
 # Release Notes
 
-## 16.0.0 — 2026-11-30
+## 17.0.0 — 2026-12-04
 
 ### Added
 
-- Add the documentation skill for end-user guidance.
-- Remove repository-local handoff skills for DBA, DevOps, GitOps, Marketing, and QA.
+- Add an end-user guide for repository-map access and updates.
+- Add a dedicated documentation skill for end-user guidance.
 
 ### Changed
 
-- Require comprehensive end-user documentation and commit, push, and preflight steps in the documentation skill.
-- Limit CodeScope runs to the refactor and CodeScope skills, and record their inspected SHAs in release checklists.
-- Add directions to set Docs map versions and stage for each release.
-- Match package descriptions, keywords, and README claims when repository purpose changes.
-- Update the checklist skill to use the shared release checklist path.
-- Clarify when shared files become available and what to include in release checklist issues.
-- Set the package version and update `@eliware/test` to 16.0.0. Refresh the dependency lockfile.
+- Update the package to version 17.0.0 and `@eliware/test` to 17.0.0.
+- Set the package repository ID to E-11, which matches the repository map.
+- Update repository directives to Convention 17 and align the directive ID with E-11.
+- Rewrite the release checklist for a single candidate SHA, project readiness, DBA, Marketing, QA, and deployment.
+- Revise repository skills to use repository-map records for release versions and workflow stages.
+- Limit CodeScope runs to the refactor and CodeScope skills and require inspected SHA records.
+- Remove role-specific handoff skills and add guidance for database map queries from PowerShell.
+- Update the shared-file guide, package instructions, and workflow configuration for the new release process.
 
 ## 15.2.0 — 2026-11-24
 

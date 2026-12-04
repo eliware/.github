@@ -16,7 +16,6 @@ Eliware organization-wide GitHub community health files and profile.
 - [Security](#security)
 - [Skills](#skills)
 - [Communication](#communication)
-- [Recovery](#recovery)
 - [Support](#support)
 - [Links](#links)
 - [License](#license)
@@ -67,10 +66,6 @@ Use the repository skills in the `skills/` directory for their stated tasks. Rea
 ## Communication
 
 Use repository issues for public questions, bug reports, and work requests. Use the Eliware Discord community for general discussion.
-
-## Recovery
-
-If a task fails, read the reported error and follow its skill or validation instructions. Report unresolved problems in a repository issue.
 
 ## Support
 
