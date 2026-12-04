@@ -44,24 +44,32 @@ GitHub then uses the target repository's templates rather than this repository's
 
 ## Use the release checklist
 
-Use the [release checklist](../.github/ISSUE_TEMPLATE/release-checklist.yml) to record readiness and link to release records.
-The checklist does not grant release or deployment authorization.
+Use the [release checklist](../.github/ISSUE_TEMPLATE/release-checklist.yml) to record one release candidate.
+The project's development agent opens and owns the issue. Eli directs the workflow.
+The checklist does not authorize publication or deployment.
+The Docs map stores each repository's released version, development version, and workflow stage.
 
 1. Open the target repository's issue chooser.
 2. Select the release checklist when GitHub offers it.
-3. Set the issue type to Release when GitHub offers issue types.
-4. Include the release version in the issue title.
-5. Record the repository, project owner, version, target branch, and release scope.
-6. Record the full candidate commit and project check results.
-7. Keep inspection and publication fields with their listed owners.
-8. Follow your organization's release process for roles, approval, and handoff.
+3. Record the repository, package, version, target branch, and change scope.
+4. Complete project readiness checks and link the results and blocker issues.
+5. Add the full pushed candidate SHA after project checks pass.
+6. Update the SHA after each fix and repeat the affected checks.
+7. Record results for the current candidate SHA in every required section.
+8. Keep the DBA section when DBA checks apply. Get DBA sign-off before Marketing starts.
+9. Start Marketing after project readiness and required DBA sign-off.
+10. Start QA after Marketing passes the same candidate SHA.
+11. Publish only after Eli authorizes the exact repository, version, candidate, and release action.
+12. Record the release tag, commit, workflow results, and artifact results.
+13. Update the Docs map with the released version and release stage.
 
-For a GHCR release, the checklist asks DevOps to open and link a separate GitOps issue.
-Include the source SHA, image digest, image pin, and deployment request.
-DevOps closes the release checklist after publication and records deployment results on that issue.
+Keep the GitOps section only when the package has the `ghcr-published` profile.
+For GHCR releases, record the image digest and Eli's approval for the GitOps change.
+Deploy by digest and record the GitOps commit, checks, rollout result, and Docs map stage.
 
-If a release does not publish a GHCR image, select the matching checklist option.
-The GitOps steps do not apply.
+Keep the issue open while a required check or blocker remains.
+For GHCR releases, GitOps records deployment results, sets the Docs map stage to `complete`, and closes the issue.
+For other releases, DevOps records publication results, sets the stage to `complete`, and closes the issue.
 
 If GitHub does not offer the checklist, check for templates or template configuration in the target repository.
 If the target repository needs a project-specific release checklist, maintain that checklist in the target repository.
