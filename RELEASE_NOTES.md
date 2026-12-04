@@ -5,6 +5,27 @@
 ### Changed
 
 - Set the package version to 17.0.1 and refresh the lockfile.
+- Align release checklist instructions and the shared GitHub guide with MySQL `repo_map` procedures.
+- Link the shared GitHub guide to the checklist and repo-map skills.
+- Clarify shared-file and project-rule placement in repository guidance and directives.
+- Simplify profile guidance and release checklist instructions.
+
+## 17.0.0 — 2026-12-04
+
+### Added
+
+- Add a documentation skill for end-user guides.
+- Add the repo-map skill for repository record queries and updates.
+
+### Changed
+
+- Set the package and `@eliware/test` to 17.0.0, use E-11, and align directives with Convention 17.
+- Replace the release checklist with candidate-based readiness, DBA, Marketing, QA, publication, and conditional GitOps steps.
+- Route release versions, workflow stages, and exemption procedures through repo-map instructions.
+- Consolidate role workflow guidance and remove repository-local role handoff skills.
+- Align repository skills and CI configuration with shared skill checks and `repo_map` stages.
+- Update the shared-file guide with candidate SHA updates, inspection order, release authorization, and issue closure.
+- Refresh the dependency lockfile and update the release process instructions.
 
 ## 15.2.0 — 2026-11-24
 
