@@ -30,7 +30,7 @@
 - Refresh the dependency lockfile for the updated test tool and its dependencies.
 - Clarify default file precedence, local issue template overrides, and public profile placement in the shared-files guide.
 - Document release checklist steps and the separate GitOps issue for GHCR releases. Record the source SHA, image digest, pin, deployment request, and results.
-- Align AGENTS.md with repository purpose, owner, scope, and guide maintenance. Remove guidance for source and test modules. This repository has no such modules.
+- Align AGENTS.md with repository purpose, scope, and guide maintenance. Remove guidance for source and test modules. This repository has no such modules.
 
 ## 15.0.1 — 2026-10-26
 

@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: >-
-        The project dev agent opens and owns this issue. Eli directs the workflow. Record one
-        candidate SHA at a time and update it after every fix. Repeat affected checks on the new
+        The project dev agent opens this issue at Eli's direction. Eli directs the workflow. Record
+        one candidate SHA at a time and update it after every fix. Repeat affected checks on the new
         SHA. Remove the DBA section when DBA checks do not apply. Remove the GitOps section
         unless the package has the `ghcr-published` profile. This checklist does not authorize
         publication or deployment.

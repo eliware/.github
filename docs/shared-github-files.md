@@ -11,7 +11,7 @@ The `.github` repository itself must remain public.
 
 GitHub does not copy default files into target repositories or their clones.
 Commit shared file changes to this repository's default branch before target repositories use them.
-Each target repository owns its project rules, code, and settings.
+Keep project rules, code, and settings in each target repository.
 
 ## Available files
 
@@ -48,24 +48,23 @@ Use the [release checklist template](../.github/ISSUE_TEMPLATE/release-checklist
 Follow the [checklist skill](../skills/checklist/SKILL.md) when you open and update the issue.
 Use the [repo-map skill](../skills/repo-map/SKILL.md) to find and update the repository record.
 
-The project's development agent opens and owns the issue. Eli directs the workflow.
+The project's development agent opens the issue at Eli's direction. Eli directs the workflow.
 The checklist does not authorize publication or deployment.
 The MySQL `repo_map` database stores each repository's released version, development version, and workflow stage.
 
 1. Open the target repository's issue chooser.
 2. Select the release checklist when GitHub offers it.
-3. Set the project owner to `eliware/<repository>`.
-4. Record the repository, package, version, target branch, and change scope.
-5. Complete project readiness checks and link the results and blocker issues.
-6. Add the full pushed candidate SHA after project checks pass.
-7. Update the SHA after each fix and repeat the affected checks.
-8. Record results for the current candidate SHA in every required section.
-9. Keep the DBA section when DBA checks apply. Get DBA sign-off before Marketing starts.
-10. Start Marketing after project readiness and required DBA sign-off.
-11. Start QA after Marketing passes the same candidate SHA.
-12. Publish only after Eli authorizes the exact repository, version, candidate, and release action.
-13. Record the release tag, commit, workflow results, and artifact results.
-14. Use `$repo-map` to update the released version and release stage in the `repo_map` database.
+3. Record the repository, package, version, target branch, and change scope.
+4. Complete project readiness checks and link the results and blocker issues.
+5. Add the full pushed candidate SHA after project checks pass.
+6. Update the SHA after each fix and repeat the affected checks.
+7. Record results for the current candidate SHA in every required section.
+8. Keep the DBA section when DBA checks apply. Get DBA sign-off before Marketing starts.
+9. Start Marketing after project readiness and required DBA sign-off.
+10. Start QA after Marketing passes the same candidate SHA.
+11. Publish only after Eli authorizes the exact repository, version, candidate, and release action.
+12. Record the release tag, commit, workflow results, and artifact results.
+13. Use `$repo-map` to update the released version and release stage in the `repo_map` database.
 
 Keep the GitOps section only when the package has the `ghcr-published` profile.
 For GHCR releases, record the image digest and Eli's approval for the GitOps change.

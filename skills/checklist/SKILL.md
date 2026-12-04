@@ -11,9 +11,9 @@ Use this skill when the project dev agent opens a release checklist at Eli's dir
 
 Read the project instructions, inspect Git status, and confirm the repository, package, version, target branch, scope, and applicable profiles.
 
-Open one release checklist issue in the project repository. The project dev agent owns the issue. Use the [release checklist template](../../.github/ISSUE_TEMPLATE/release-checklist.yml).
+Open one release checklist issue in the project repository at Eli's direction. Use the [release checklist template](../../.github/ISSUE_TEMPLATE/release-checklist.yml).
 
-Set the title to include the release version. Set the project owner to `eliware/<repository>`.
+Set the title to include the release version.
 
 Keep the candidate SHA empty until project checks pass. Then record the full pushed SHA and update it after every candidate change.
 
