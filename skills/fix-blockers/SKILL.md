@@ -9,7 +9,7 @@ Use this skill when Eli invokes `$fix-blockers` or asks to resolve release block
 
 ## Start
 
-Read repository instructions and inspect Git status. Preserve unrelated changes. Set this repository's `stage` to `finalization` in `../docs/repo-map.yaml`. Identify the entry by repository name and `package.json` `eliware.id`. Run `npm run validate` and `npm test` from Docs after editing the map.
+Read repository instructions and inspect Git status. Preserve unrelated changes. Use `$repo-map` to set this repository's `stage` to `finalization`. Identify the record by repository name and `package.json` `eliware.id`.
 
 ## Resolve blockers
 
@@ -21,6 +21,6 @@ Update each resolved issue with the fix and validation proof. Close it only afte
 
 ## Complete
 
-After all blocker issues are resolved, set this repository's Docs map stage to `dba` if a DBA must sign off. If not, set it to `marketing`. Use the `database` profile to confirm DBA sign-off. Preserve unrelated map changes and run `npm run validate` and `npm test` from Docs. Report resolved and remaining blockers, candidate SHA, checks, and map stage.
+After all blocker issues are resolved, use `$repo-map` to set this repository's stage to `dba` when a DBA must sign off. Set it to `marketing` when DBA sign-off does not apply. Use the `database` profile to confirm DBA sign-off. Run `npm test` in this repository. Report resolved and remaining blockers, candidate SHA, checks, and stage.
 
 Do not publish or deploy. Eli directs required inspections and approvals.

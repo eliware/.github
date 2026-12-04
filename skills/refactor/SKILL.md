@@ -9,9 +9,9 @@ Use this skill when Eli invokes `$refactor` or asks for the refactor skill.
 
 ## Start
 
-Read repository instructions and inspect Git status. Preserve unrelated changes. Set this repository's `stage` to `refactoring` in `../docs/repo-map.yaml`. The map schema uses `refactoring` for this stage.
+Read repository instructions and inspect Git status. Preserve unrelated changes. Use `$repo-map` to set this repository's `stage` to `refactoring`.
 
-Identify the entry by repository name and `package.json` `eliware.id`. Change no other entry. Run `npm run validate` from Docs.
+Identify the record by repository name and `package.json` `eliware.id`. Update no other record.
 
 ## Refactor
 
@@ -23,4 +23,4 @@ Push the refactor changes and run `tagit preflight` when TagIt applies. Fix acti
 
 ## Complete
 
-After refactoring and required checks pass, set this repository's Docs map stage to `codescope`. Preserve unrelated map changes. Run `npm run validate` and `npm test` from Docs. Report the results, changes, checks, and blockers.
+After refactoring and required checks pass, use `$repo-map` to set this repository's stage to `codescope`. Run `npm test` in this repository. Report the results, changes, checks, and blockers.

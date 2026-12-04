@@ -7,7 +7,7 @@ description: Maintain accurate end-user documentation in a repository.
 
 Use this skill when Eli invokes `$documentation` or asks for documentation work.
 
-At the start, set this repository's `stage` to `finalization` in `../docs/repo-map.yaml` if the current stage differs. Identify the entry by repository name and `package.json` `eliware.id`. Run `npm run validate` and `npm test` from Docs after editing the map.
+At the start, use `$repo-map` to set this repository's `stage` to `finalization` when needed. Identify the record by repository name and `package.json` `eliware.id`.
 
 Read repository instructions and current documentation. Ensure `docs/` contains comprehensive and accurate end-user documentation.
 
@@ -19,4 +19,4 @@ Run the repository's required documentation checks. Fix issues caused by the cha
 
 Run `npm test` after the documentation checks pass. Fix related failures and rerun the test. Commit and push the documentation changes after the test passes. Run `tagit preflight` after the push. Fix actionable failures, then test, commit, push, and rerun preflight.
 
-Keep the Docs map stage at `finalization` when the work is complete. Run `npm run validate` and `npm test` from Docs after a stage change. Report changed files, commits, checks, preflight results, and blockers.
+Use `$repo-map` to keep this repository's stage at `finalization` when the work is complete. Run `npm test` in this repository after the documentation checks pass. Report changed files, commits, checks, preflight results, and blockers.

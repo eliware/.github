@@ -27,6 +27,6 @@ Update each resolved issue with the result, commit, and validation proof. Close 
 
 ## Complete
 
-Set this repository's `stage` to `development` in `../docs/repo-map.yaml` if the current stage differs. Identify the entry by repository name and `package.json` `eliware.id`. Preserve unrelated map changes and run `npm run validate` from Docs.
+Use `$repo-map` to set this repository's `stage` to `development` when needed. Identify the record by repository name and `package.json` `eliware.id`.
 
 Do not create tags, publish packages or images, or deploy services unless Eli asks.

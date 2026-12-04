@@ -29,9 +29,9 @@ Set the target version from the latest stable tag and installed `@eliware/test` 
 
 Restore `RELEASE_NOTES.md` from the latest tag. Run `tagit notes`, compare its output with Git history, and add every change since the tag to an unreleased section.
 
-Update the matching entry in `../docs/repo-map.yaml`. Set `version.released` to the latest stable tag and `version.development` to the package version. Keep other entries and unrelated changes unchanged. Run `npm run validate` and `npm test` from Docs after the map edit.
+Use `$repo-map` to update this repository's record. Set `version.released` to the latest stable tag and `version.development` to the package version. Keep other records unchanged.
 
-Update package description and keywords only when maintained features changed. Match the README description and Docs map values to `package.json`.
+Update package description and keywords only when maintained features changed. Match the README description and keywords to `package.json`. Use `$repo-map` to match the repository record's description and keywords to the package metadata.
 
 Run `npm test`. Fix related failures and rerun it. Do not commit or push while required tests fail.
 
@@ -39,6 +39,6 @@ Commit and push the package changes after tests pass. Run `tagit preflight`. Fix
 
 ## Complete
 
-After all package work and preflight pass, set this repository's Docs map `stage` to `development`. Update only this entry. Run `npm run validate` and `npm test` from Docs. Report the prior tag, test package version, target version, checks, and blockers.
+After all package work and preflight pass, use `$repo-map` to set this repository's `stage` to `development`. Update only this record. Run `npm test` in this repository. Report the prior tag, test package version, target version, checks, and blockers.
 
 Do not create tags, publish packages or images, or run `tagit release`.

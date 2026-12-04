@@ -27,8 +27,8 @@ Do not run or rerun CodeScope during checklist work. Use the run results from th
 
 If a check fails, record the blocker and keep the issue open. Eli coordinates the required reviews. Do not route work through the COO.
 
-After project readiness passes, match the Docs repo-map entry by repository name and `package.json` `eliware.id`. Set `stage` to `dba` when `database` applies. If it does not, set it to `marketing`.
+After project readiness passes, use `$repo-map` to find this repository's record by repository name and `package.json` `eliware.id`. Set `stage` to `dba` when `database` applies. Set it to `marketing` when `database` does not apply.
 
-Preserve other map entries and edits. Run `npm run validate` and `npm test` from Docs after the map change.
+Run `npm test` in the project repository after readiness checks pass. Record the test result in the checklist.
 
 Keep the checklist open for DBA, Marketing, QA, and release work. Report the issue link, candidate SHA, map stage, and remaining checks to Eli.
