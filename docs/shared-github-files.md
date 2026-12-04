@@ -44,11 +44,13 @@ GitHub then uses the target repository's templates rather than this repository's
 
 ## Use the release checklist
 
-Use the [release checklist](../.github/ISSUE_TEMPLATE/release-checklist.yml) to record one release candidate.
+Use the [release checklist template](../.github/ISSUE_TEMPLATE/release-checklist.yml) to record one release candidate.
+Follow the [checklist skill](../skills/checklist/SKILL.md) when you open and update the issue.
+Use the [repo-map skill](../skills/repo-map/SKILL.md) to find and update the repository record.
+
 The project's development agent opens and owns the issue. Eli directs the workflow.
 The checklist does not authorize publication or deployment.
 The MySQL `repo_map` database stores each repository's released version, development version, and workflow stage.
-Use the `$repo-map` skill to find and update a repository record.
 
 1. Open the target repository's issue chooser.
 2. Select the release checklist when GitHub offers it.
