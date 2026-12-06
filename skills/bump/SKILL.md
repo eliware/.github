@@ -17,7 +17,7 @@ Find the latest stable Git tag, package version, installed `@eliware/test` versi
 
 ## Update the package
 
-Run `npm outdated` to find outdated dependencies, such as development dependencies and `@eliware/test`. Install the latest version of each declared outdated dependency. Run `npm update` and `npm install`.
+Run `npm outdated` to find dependencies with newer versions, such as development dependencies and `@eliware/test`. Install the latest version of each declared dependency. Run `npm update` and `npm install`.
 
 Set the target version from the latest stable tag and installed `@eliware/test` version:
 
@@ -27,18 +27,26 @@ Set the target version from the latest stable tag and installed `@eliware/test` 
 - Set `package.json` and the lockfile to the target version.
 - Set `specs/directives.yaml` to the target major and minor version.
 
-Restore `RELEASE_NOTES.md` from the latest tag. Run `tagit notes`, compare its output with Git history, and add every change since the tag to an unreleased section.
+If the package version is lower than `15.2.0`, complete the repository's one-time migration to single default export modules. Do not repeat this migration on later bumps after it is complete.
 
-Use `$repo-map` to update this repository's record. Set `version.released` to the latest stable tag and `version.development` to the package version. Keep other records unchanged.
+Restore `RELEASE_NOTES.md` from the latest stable tag. Run `tagit notes` and compare its output with Git history. Put every change since the tag in a section for the target package version. Do not add an `Unreleased` section or a version section without a matching Git tag, except for the current target version.
+
+Use `$repo-map` to find this repository's row by its full `owner/repository` name. Set `released_version` to the latest stable tag version and `development_version` to the package version in the same update. Verify that only the intended row changed.
 
 Update package description and keywords only when maintained features changed. Match the README description and keywords to `package.json`. Use `$repo-map` to match the repository record's description and keywords to the package metadata.
 
-Run `npm test`. Fix related failures and rerun it. Do not commit or push while required tests fail.
+## Verify and push
 
-Commit and push the package changes after tests pass. Run `tagit preflight`. Fix actionable failures, then test, commit, push, and rerun preflight. Stop if a failure repeats without a safe fix.
+Commit and push the package changes after all edits are complete. Do not run `npm test` before `tagit preflight`.
+
+TagIt preflight runs the local test suite and waits for GitHub CI. Run preflight immediately after the push so both checks run together.
+
+Run `tagit preflight`. Mark the work verified only after local checks and GitHub CI pass. Fix actionable failures, then commit and push the fixes and rerun preflight. Stop if a failure repeats without a safe fix.
 
 ## Complete
 
-After all package work and preflight pass, use `$repo-map` to set this repository's `stage` to `development`. Update only this record. Run `npm test` in this repository. Report the prior tag, test package version, target version, checks, and blockers.
+After preflight passes, use `$repo-map` to set this repository's `stage` to `development`. Identify the row by its full `owner/repository` name and package `eliware.id`. Update only that row, then verify its stage and version fields.
+
+Report the prior tag, test package version, target version, changed files, commit SHA, push status, preflight result, repository map versions, stage, and blockers.
 
 Do not create tags, publish packages or images, or run `tagit release`.
