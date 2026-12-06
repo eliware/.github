@@ -13,6 +13,26 @@ Read the project instructions, inspect Git status, and confirm the repository, p
 
 Open one release checklist issue in the project repository at Eli's direction. Use the [release checklist template](../../.github/ISSUE_TEMPLATE/release-checklist.yml).
 
+On Windows, use a single-quoted PowerShell here-string for multiline issue bodies. Write it to a temporary file and pass it with `gh issue create --body-file` or `gh issue edit --body-file`. Do not embed the body in a quoted `powershell -Command` string.
+
+When editing a checklist section, fetch the body with `gh issue view`, confirm each section marker appears exactly once, and replace only that section. Stop if a marker is missing, duplicated, or out of order. Re-read the issue after the edit and confirm other sections remain unchanged.
+
+```powershell
+$body = @'
+## Project readiness
+
+Record verified checks here.
+'@
+$bodyPath = Join-Path $env:TEMP ("eliware-checklist-{0}.md" -f [guid]::NewGuid())
+try {
+    Set-Content -LiteralPath $bodyPath -Value $body -Encoding utf8NoBOM
+    gh issue edit 123 --repo eliware/repository --body-file $bodyPath
+    if ($LASTEXITCODE -ne 0) { throw 'Checklist update failed.' }
+} finally {
+    Remove-Item -LiteralPath $bodyPath -ErrorAction SilentlyContinue
+}
+```
+
 Set the title to include the release version.
 
 Keep the candidate SHA empty until project checks pass. Then record the full pushed SHA and update it after every candidate change.

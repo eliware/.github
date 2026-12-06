@@ -37,6 +37,25 @@ If preflight finds an actionable failure, fix it, rerun `npm test` and affected 
 
 Update each resolved issue with the fix and validation proof. Close it only after its requirements pass. Keep unresolved and unrelated issues open.
 
+On Windows, write multiline issue comments in a single-quoted PowerShell here-string and pass a temporary file with `gh issue comment --body-file`. For issue bodies, use `gh issue edit --body-file`. Do not put multiline text inside a quoted `powershell -Command` argument.
+
+```powershell
+$comment = @'
+Resolved the blocker.
+
+- Commit: `FULL_SHA`
+- Validation: `npm test` passed.
+'@
+$commentPath = Join-Path $env:TEMP ("eliware-blocker-{0}.md" -f [guid]::NewGuid())
+try {
+    Set-Content -LiteralPath $commentPath -Value $comment -Encoding utf8NoBOM
+    gh issue comment 123 --repo eliware/repository --body-file $commentPath
+    if ($LASTEXITCODE -ne 0) { throw 'Issue update failed.' }
+} finally {
+    Remove-Item -LiteralPath $commentPath -ErrorAction SilentlyContinue
+}
+```
+
 Update the release checklist with the full pushed candidate SHA, issue results, checks, CI, and preflight proof. Confirm that the candidate matches the pushed `HEAD` after every fix.
 
 When the candidate changes, mark prior Marketing and QA results incomplete until reviewers inspect the new candidate.

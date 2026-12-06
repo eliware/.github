@@ -57,6 +57,29 @@ Set other custom fields only when issue details support a value. Do not guess fi
 
 Create the issue in the confirmed repository with `gh issue create --repo`. Set its title, body, issue type, and labels.
 
+On Windows, write multiline issue text in a single-quoted PowerShell here-string. Save it to a temporary file and pass it with `--body-file`. Do not nest issue text inside a quoted `powershell -Command` argument.
+
+```powershell
+$title = 'Add the requested check'
+$body = @'
+## Outcome
+
+Add the requested check.
+
+## Pass criteria
+
+- Verify the check reports the expected result.
+'@
+$bodyPath = Join-Path $env:TEMP ("eliware-issue-{0}.md" -f [guid]::NewGuid())
+try {
+    Set-Content -LiteralPath $bodyPath -Value $body -Encoding utf8NoBOM
+    gh issue create --repo eliware/repository --title $title --body-file $bodyPath
+    if ($LASTEXITCODE -ne 0) { throw 'Issue creation failed.' }
+} finally {
+    Remove-Item -LiteralPath $bodyPath -ErrorAction SilentlyContinue
+}
+```
+
 After creation, set custom fields through `repos/eliware/<repository-name>/issues/<number>/issue-field-values`. Use the field IDs and options from the current organization field list.
 
 Add verified GitHub dependency relationships when they apply. Verify the issue type, labels, custom fields, and dependency links after each update.

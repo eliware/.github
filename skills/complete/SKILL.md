@@ -37,4 +37,23 @@ Use `$repo-map` to set this repository's `stage` to `development` when needed. I
 
 Post each resolved issue's result, commit, and validation proof as a comment. Edit the issue description only to correct or clarify its requirements. Close an issue only after its requirements and required checks pass. Keep unresolved issues open.
 
+On Windows, put multiline comments in a single-quoted PowerShell here-string, save them to a temporary file, and pass the file with `gh issue comment --body-file`. Do not nest issue text inside a quoted `powershell -Command` argument.
+
+```powershell
+$comment = @'
+Resolved the requested change.
+
+- Commit: `FULL_SHA`
+- Validation: `npm test` passed.
+'@
+$commentPath = Join-Path $env:TEMP ("eliware-comment-{0}.md" -f [guid]::NewGuid())
+try {
+    Set-Content -LiteralPath $commentPath -Value $comment -Encoding utf8NoBOM
+    gh issue comment 123 --repo eliware/repository --body-file $commentPath
+    if ($LASTEXITCODE -ne 0) { throw 'Issue comment failed.' }
+} finally {
+    Remove-Item -LiteralPath $commentPath -ErrorAction SilentlyContinue
+}
+```
+
 Do not create tags, publish packages or images, or deploy services unless Eli asks.
