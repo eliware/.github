@@ -1,6 +1,6 @@
 ---
 name: refactor
-description: Apply actionable Codescope refactoring findings, then move the repository to the Codescope stage.
+description: Apply safe fixes for refactoring issues and report the final scan result.
 ---
 
 # Refactor a repository
@@ -9,18 +9,38 @@ Use this skill when Eli invokes `$refactor` or asks for the refactor skill.
 
 ## Start
 
-Read repository instructions and inspect Git status. Preserve unrelated changes. Use `$repo-map` to set this repository's `stage` to `refactoring`.
+Read earlier messages in this chat before starting a scan. Check for a final refactor report.
 
-Identify the record by repository name and `package.json` `eliware.id`. Update no other record.
+Use its result when its full SHA matches the current `HEAD` and no files have changed since that scan.
+
+Read repository instructions and inspect Git status. Preserve unrelated changes.
+
+Use `$repo-map` to find this repository by its full name and set its `stage` to `refactoring`.
+
+Use the numeric ID from the database row that matches the repository name. Use that ID as the authoritative Eliware ID. Do not change the database ID.
+
+When repository files have a different Eliware ID, update those files only when the current task includes that work. Report the mismatch when it falls outside the task.
 
 ## Refactor
 
-Run `codescope refactor` only during this skill. Before each run, record the full commit SHA. Inspect each result and fix actionable items in scope. Run `npm test` after each iteration and commit that iteration after tests pass. Repeat until no actionable result remains or no safe fix remains.
+Run `codescope refactor` only during this skill. Do not run `codescope all` here. Use the separate `$codescope` skill for all-category scans.
 
-Report the full SHA inspected by the final run, its result, and any remaining issues. Report a pass only when no actionable issue remains.
+Before each scan, confirm that the worktree is clean and record the full `HEAD` SHA. Run the scan against that commit.
+
+Inspect every CodeScope item against repository instructions, specifications, tests, and the requested scope. Fix each actionable item that can be addressed safely.
+
+For each item that you do not fix, record why it is not actionable. Cite the matching repository requirement, test, or policy.
+
+After each fix iteration, run `npm test`. Commit the iteration after its tests pass. Repeat the scan until no actionable item remains or no safe fix remains.
+
+Report a pass only when no actionable item remains. Include the full SHA that the final scan inspected and its result.
 
 Push the refactor changes and run `tagit preflight` when TagIt applies. Fix actionable failures, then test, commit, push, and rerun preflight. Do not publish packages or images.
 
 ## Complete
 
-After refactoring and required checks pass, use `$repo-map` to set this repository's stage to `codescope`. Run `npm test` in this repository. Report the results, changes, checks, and blockers.
+After refactoring and required checks pass, use `$repo-map` to set this repository's `stage` to `codescope`. Run `npm test` in this repository.
+
+Write a final status report in this chat so later tasks can find it. Include the final scanned SHA, command and result, what you did with each CodeScope item, changed commits, validation and preflight results, repository stage, and blockers.
+
+When a later task needs refactor proof, read earlier messages in this chat before reporting it missing or asking Eli. Use the final report when it applies to the requested candidate.
