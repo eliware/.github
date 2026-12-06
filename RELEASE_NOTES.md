@@ -9,7 +9,7 @@
 ### Changed
 
 - Set the package and lockfile version to 17.0.2.
-- Improve release preparation and issue completion guidance with repository rules and validation steps.
+- Clarify release, issue, Docker, and validation instructions in the shared skills.
 
 ## 17.0.1 — 2026-12-04
 
