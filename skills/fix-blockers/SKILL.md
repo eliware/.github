@@ -9,18 +9,46 @@ Use this skill when Eli invokes `$fix-blockers` or asks to resolve release block
 
 ## Start
 
-Read repository instructions and inspect Git status. Preserve unrelated changes. Use `$repo-map` to set this repository's `stage` to `finalization`. Identify the record by repository name and `package.json` `eliware.id`.
+Read repository instructions and inspect Git status. Preserve unrelated changes.
+
+Use `$repo-map` to find this repository by its full name and set its `stage` to `finalization` when needed.
+
+Use the numeric ID from the database row that matches the repository name. Use that ID as the authoritative Eliware ID. Do not change the database ID.
 
 ## Resolve blockers
 
-List open issues in the current repository. Fix only issues that prevent this release and that repository proof supports. Keep unrelated issues open.
+Confirm the current repository from its Git root and `origin` remote.
 
-Run `npm test` after fixes. Commit and push fixes after required checks pass. Run `tagit preflight` when TagIt applies. Fix actionable failures, then retest, commit, push, and rerun preflight.
+From the CEO repository root, run `npm run issues -- --include-low --include-blocked --repo eliware/repository-name` with the confirmed repository name. Check the command exit status.
 
-Update each resolved issue with the fix and validation proof. Close it only after its requirements pass. Keep unresolved issues open. Update the release checklist with the new candidate SHA and results. Keep Marketing and QA results incomplete if the candidate changed.
+When the report command fails, report the error. Do not report zero open issues after this error.
+
+Inspect each open issue. Fix only issues that prevent this release, as shown by repository tests, specifications, or release requirements. Keep unrelated issues open.
+
+Fix every defect exposed during blocker work. Fix other defects when QA will reject the candidate unless you correct them before Marketing and QA inspect it again.
+
+Do not send a candidate to Marketing or QA while a known release-blocking defect remains.
+
+Run required repository checks and `npm test` after fixes. Fix related failures and rerun affected checks.
+
+Commit and push the fixes after required checks pass. Run `tagit preflight` immediately after the push when TagIt applies. Confirm that the pushed `HEAD` matches the SHA that preflight validated.
+
+If preflight finds an actionable failure, fix it, rerun `npm test` and affected checks, commit and push the fix, then rerun preflight. Report a blocker when a failure repeats without a safe fix.
+
+Update each resolved issue with the fix and validation proof. Close it only after its requirements pass. Keep unresolved and unrelated issues open.
+
+Update the release checklist with the full pushed candidate SHA, issue results, checks, CI, and preflight proof. Confirm that the candidate matches the pushed `HEAD` after every fix.
+
+When the candidate changes, mark prior Marketing and QA results incomplete until reviewers inspect the new candidate.
 
 ## Complete
 
-After all blocker issues are resolved, use `$repo-map` to set this repository's stage to `dba` when a DBA must sign off. Set it to `marketing` when DBA sign-off does not apply. Use the `database` profile to confirm DBA sign-off. Run `npm test` in this repository. Report resolved and remaining blockers, candidate SHA, checks, and stage.
+After all release blockers pass required checks, run `npm test` in this repository and record the result in the checklist.
+
+Use `$repo-map` to find this repository by its full name. Use the numeric ID from the matching database row. Do not change the database ID.
+
+Set `stage` to `dba` when `database` applies. Set `stage` to `marketing` when DBA sign-off does not apply.
+
+Report resolved release blockers, remaining blockers, unrelated open issues, the full candidate SHA, checks, preflight results, and repo-map stage.
 
 Do not publish or deploy. Eli directs required inspections and approvals.
