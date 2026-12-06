@@ -18,6 +18,7 @@
 - Clarify CodeScope scan proof, item handling, push checks, and repository ID authority.
 - Clarify documentation sources, content moves, and exact-commit preflight checks.
 - Clarify release-note baselines, history fallback, first-release rules, and validation.
+- Clarify checklist proof lookup, candidate verification, and deployment-specific GitOps steps.
 
 ## 17.0.1 — 2026-12-04
 

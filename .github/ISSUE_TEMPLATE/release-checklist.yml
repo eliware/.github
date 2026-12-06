@@ -8,8 +8,11 @@ body:
         The project dev agent opens this issue at Eli's direction. Eli directs the workflow. Record
         one candidate SHA at a time and update it after every fix. Repeat affected checks on the new
         SHA. Remove the DBA section when DBA checks do not apply. Remove the GitOps section
-        unless the package has the `ghcr-published` profile. This checklist does not authorize
-        publication or deployment.
+        when `ghcr-published` is missing. When the package has that profile, check
+        `/eliware/gitops-k8s` for a matching deployment. Keep
+        the GitOps section only when that deployment exists. Record the lookup result in Project
+        records when the section does not apply. This checklist does not authorize publication
+        or deployment.
 
   - type: textarea
     id: release-scope
@@ -45,7 +48,8 @@ body:
     attributes:
       label: Project records
       description: Link the candidate, checks, CodeScope SHAs, results, and blocker issues.
-      placeholder: Record the SHA, CodeScope results, other checks, and issue links.
+      placeholder: >-
+        Record the SHA, CodeScope results, checks, blockers, GitOps lookup result, and links.
     validations:
       required: true
 
@@ -129,25 +133,33 @@ body:
     id: gitops-deployment
     attributes:
       label: GitOps deployment
-      description: Keep this section only when the package has the `ghcr-published` profile.
+      description: >-
+        Keep this section only when `ghcr-published` applies and a matching deployment exists in
+        `/eliware/gitops-k8s`.
       options:
-        - label: Record the released image digest and Eli's approval for the GitOps change.
+        - label: Record the image digest and Eli's approval for the GitOps change.
+        - label: >-
+            Update the image pin and required configuration, secrets, UID/GID values, ports, and
+            runtime settings.
         - label: Deploy the image by digest and pass workload and Argo CD checks.
-        - label: Record the GitOps commit, digest, rollout result, and `repo_map` stage.
+        - label: >-
+            Record the GitOps commit, digest, setting changes, rollout result, and `repo_map`
+            stage.
 
   - type: textarea
     id: deployment-records
     attributes:
       label: Deployment records
       description: Record the pinned image, verification results, and rollout status.
-      placeholder: Record the digest, GitOps commit, checks, and result.
+      placeholder: Record the digest, GitOps commit, special settings, checks, and result.
     validations:
       required: false
 
   - type: markdown
     attributes:
       value: >-
-        Keep this issue open while a required check or blocker remains. For GHCR releases, GitOps
+        Keep this issue open while a required check or blocker remains. For releases with a matching
+        GitOps deployment, GitOps
         updates the `repo_map` stage to `complete`, records deployment results, and closes this
         issue.
         For other releases, DevOps sets the stage to `complete`, records publication results, and
