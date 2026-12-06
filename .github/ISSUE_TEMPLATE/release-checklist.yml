@@ -12,7 +12,9 @@ body:
         `/eliware/gitops-k8s` for a matching deployment. Keep
         the GitOps section only when that deployment exists. Record the lookup result in Project
         records when the section does not apply. This checklist does not authorize publication
-        or deployment.
+        or deployment. For published packages, record full smoke proof
+        for the exact candidate and artifact before project readiness passes. Remove the smoke gate
+        when neither published profile applies.
 
   - type: textarea
     id: release-scope
@@ -42,14 +44,16 @@ body:
         - label: Update required documentation and release notes.
         - label: Complete required refactoring and CodeScope checks.
         - label: Pass `npm test`, CI, and TagIt preflight for the candidate SHA.
+        - label: Pass full image or packed-package smoke for each applicable published profile.
 
   - type: textarea
     id: project-records
     attributes:
       label: Project records
-      description: Link the candidate, checks, CodeScope SHAs, results, and blocker issues.
+      description: Link the candidate, checks, CodeScope SHAs, smoke proof, and blocker issues.
       placeholder: >-
-        Record the SHA, CodeScope results, checks, blockers, GitOps lookup result, and links.
+        Record the SHA, CodeScope results, checks, smoke artifact and command, exercised path,
+        result, sanitized logs, blockers, GitOps lookup result, and links.
     validations:
       required: true
 

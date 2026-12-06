@@ -23,7 +23,11 @@ Inspect the target repository's open issues for a matching request. If one exist
 
 ## Prepare the issue
 
-Write an action-oriented title. Keep one outcome in one repository. Use the repository's issue template when one applies.
+Write an action-oriented title. Keep one code or documentation outcome in the confirmed repository. Use the repository's issue template when one applies.
+
+Keep development issue scope inside that repository. Do not include release, package or image publication, deployment, or production validation in pass criteria. Keep those actions in the release checklist and role workflows.
+
+Use linked issues and references to other repositories as context only. They do not authorize changes outside the target repository. Report related work to Eli for a separate assignment.
 
 If no template applies, include a goal or outcome and checks that show the work is done. Add scope and related issue links when they add context.
 

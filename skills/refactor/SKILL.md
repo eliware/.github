@@ -15,6 +15,8 @@ Use its result when its full SHA matches the current `HEAD` and no files have ch
 
 Read repository instructions and inspect Git status. Preserve unrelated changes.
 
+Work only in the confirmed target repository. Use linked issues and references to other repositories as context only. They do not authorize changes to those repositories or issues. Report cross-repository work to Eli and wait for a separate assignment.
+
 Use `$repo-map` to find this repository by its full name and set its `stage` to `refactoring`.
 
 Use the numeric ID from the database row that matches the repository name. Use that ID as the authoritative Eliware ID. Do not change the database ID.
@@ -33,9 +35,17 @@ For each item that you do not fix, record why it is not actionable. Cite the mat
 
 After each fix iteration, run `npm test`. Commit the iteration after its tests pass. Repeat the scan until no actionable item remains or no safe fix remains.
 
+Do not run full smoke tests between scan and fix iterations. After the final scan, run `npm test` and full smoke when this skill changed files.
+
+For `ghcr-published`, run the candidate image with its configured `ENTRYPOINT` and `CMD`. Verify full application startup and documented readiness or one core user path.
+
+For `npm-published`, install the packed candidate in a disposable consumer. Verify documented public entrypoints and one core user path. Do not count helper-module tests, package packing alone, or source-only imports as full smoke tests.
+
+Record the full SHA, artifact identity, command, result, and sanitized logs in the final chat report. If smoke fails, fix the cause and rerun `npm test` and the affected CodeScope scan. Then run full smoke again. Do not push until smoke passes.
+
 Report a pass only when no actionable item remains. Include the full SHA that the final scan inspected and its result.
 
-Push the refactor changes and run `tagit preflight` when TagIt applies. Fix actionable failures, then test, commit, push, and rerun preflight. Do not publish packages or images.
+Push the refactor changes and run `tagit preflight` when TagIt applies. If a preflight fix changes code, rerun `npm test`, the applicable full smoke test, and affected checks before committing. Push the fix and rerun preflight. Do not publish packages or images.
 
 ## Complete
 

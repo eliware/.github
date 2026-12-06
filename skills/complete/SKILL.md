@@ -11,6 +11,8 @@ Use this skill when Eli invokes `$complete` or asks for the complete skill.
 
 Read repository instructions and inspect Git status. Preserve unrelated changes. Read the assigned issues and confirm that they apply to this repository.
 
+Work only in the confirmed target repository. Use linked issues and references to other repositories as context only. They do not authorize changes to those repositories or issues. Report cross-repository work to Eli and wait for a separate assignment.
+
 For every development task, follow the rules in `@eliware/test/specs/conventions/` that apply to this repository. Read those files before editing, not only after test failures.
 
 Do not run CodeScope during this skill. Run CodeScope only when Eli invokes `$refactor` or `$codescope`.
@@ -23,13 +25,17 @@ Make only the requested issue changes and convention fixes that apply to those c
 
 If a check finds a failure caused by your changes, fix it and rerun the check. If a check finds an unrelated existing failure, do not expand the issue scope silently. Tell Eli and ask if Eli wants it included or filed as a separate issue.
 
-For repositories that build container images, check the Docker Engine. If the engine is stopped, start it and retry the check. Do not stop only because the engine was stopped. Build and smoke-test the image. Stop if the engine cannot start or a required image check fails.
+Run all required repository checks. Run `npm test` in every npm package. Then run one full smoke test for each applicable published artifact before committing.
 
-Run all required repository checks before committing. Run `npm test` in every npm package. Fix related failures and rerun the checks before committing.
+For `ghcr-published` packages, check Docker Engine. Start it if stopped. Build the candidate image and run it with its configured `ENTRYPOINT` and `CMD`. Verify full application startup and documented readiness or one core user path. Do not override the entrypoint. Do not count helper-module tests as full smoke tests.
+
+For `npm-published` packages, pack the candidate and install that tarball in a disposable consumer. Verify documented public entrypoints and one core user path. Do not count `npm test`, package packing alone, or source-only imports as full smoke tests.
+
+Record the candidate SHA, artifact identity, exact smoke command, exercised path, result, and sanitized logs. If a check fails, fix the cause and rerun `npm test` and full smoke before committing. If Docker Engine cannot start or smoke fails, stop and report the blocker.
 
 For repositories with TagIt, commit and push the changes after `npm test` and other required checks pass. Then run `tagit preflight` immediately. Preflight also runs `npm test` and waits for GitHub CI.
 
-If preflight finds an actionable failure, fix it, rerun `npm test` and other affected checks, commit and push the fix, then rerun preflight. Stop if a failure repeats without a safe fix.
+If preflight finds a failure, fix it. Rerun `npm test`, full smoke, and affected checks. Commit and push the fix. Then rerun preflight. Stop if a failure repeats without a safe fix.
 
 ## Complete
 

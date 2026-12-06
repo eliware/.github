@@ -19,6 +19,8 @@ Use the numeric ID from the database row that matches the repository name. Use t
 
 Confirm the current repository from its Git root and `origin` remote.
 
+Work only in the confirmed target repository. Use linked issues and references to other repositories as context only. They do not authorize changes to those repositories or issues. Report cross-repository work to Eli and wait for a separate assignment.
+
 From the CEO repository root, run `npm run issues -- --include-low --include-blocked --repo eliware/repository-name` with the confirmed repository name. Check the command exit status.
 
 When the report command fails, report the error. Do not report zero open issues after this error.
@@ -29,11 +31,17 @@ Fix every defect exposed during blocker work. Fix other defects when QA will rej
 
 Do not send a candidate to Marketing or QA while a known release-blocking defect remains.
 
-Run required repository checks and `npm test` after fixes. Fix related failures and rerun affected checks.
+Run required repository checks and `npm test` after fixes. Then run one full smoke test for each applicable published artifact before committing.
+
+For `ghcr-published` packages, check Docker Engine. Start it if stopped. Build the candidate image and run it with its configured `ENTRYPOINT` and `CMD`. Verify full application startup and documented readiness or one core user path. Do not override the entrypoint. Do not count helper-module tests as full smoke tests.
+
+For `npm-published` packages, pack the candidate and install that tarball in a disposable consumer. Verify documented public entrypoints and one core user path. Do not count `npm test`, package packing alone, or source-only imports as full smoke tests.
+
+Record the candidate SHA, artifact identity, exact smoke command, exercised path, result, and sanitized logs. If a check fails, fix the cause and rerun `npm test` and full smoke before committing. If Docker Engine cannot start or smoke fails, keep the candidate in finalization and report the blocker.
 
 Commit and push the fixes after required checks pass. Run `tagit preflight` immediately after the push when TagIt applies. Confirm that the pushed `HEAD` matches the SHA that preflight validated.
 
-If preflight finds an actionable failure, fix it, rerun `npm test` and affected checks, commit and push the fix, then rerun preflight. Report a blocker when a failure repeats without a safe fix.
+If preflight finds an actionable failure, fix it, rerun `npm test`, the applicable full smoke test, and affected checks, commit and push the fix, then rerun preflight. Report a blocker when a failure repeats without a safe fix.
 
 Update each resolved issue with the fix and validation proof. Close it only after its requirements pass. Keep unresolved and unrelated issues open.
 
