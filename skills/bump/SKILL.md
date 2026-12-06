@@ -37,11 +37,11 @@ Update package description and keywords only when maintained features changed. M
 
 ## Verify and push
 
-Commit and push the package changes after all edits are complete. Do not run `npm test` before `tagit preflight`.
+Run `npm test` after all edits and before committing. Fix any failures caused by the changes, then rerun `npm test`.
 
-TagIt preflight runs the local test suite and waits for GitHub CI. Run preflight immediately after the push so both checks run together.
+Commit and push the package changes after `npm test` passes.
 
-Run `tagit preflight`. Mark the work verified only after local checks and GitHub CI pass. Fix actionable failures, then commit and push the fixes and rerun preflight. Stop if a failure repeats without a safe fix.
+Run `tagit preflight` immediately after the push. Mark the work verified only after preflight and GitHub CI pass. Fix actionable failures, then rerun `npm test`, commit and push the fixes, and rerun preflight. Stop if a failure repeats without a safe fix.
 
 ## Complete
 

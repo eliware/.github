@@ -10,6 +10,7 @@
 
 - Set the package and lockfile version to 17.0.2.
 - Clarify release, issue, Docker, and validation instructions in the shared skills.
+- Run npm test before committing package changes.
 
 ## 17.0.1 — 2026-12-04
 

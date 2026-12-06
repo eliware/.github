@@ -13,39 +13,39 @@ Confirm the target repository from Eli's request. If the repository is unclear, 
 
 Read the repository's `AGENTS.md`, applicable issue templates, labels, and issue types. Follow all applicable rules in `eliware/test/specs/conventions/`.
 
-Search the target repository's open issues for a matching request. If a likely match exists, show Eli its link and ask before creating a duplicate.
+Inspect the target repository's open issues for a matching request. If one exists, show Eli its link and ask before creating a duplicate.
 
 ## Prepare the issue
 
 Write an action-oriented title. Keep one outcome in one repository. Use the repository's issue template when one applies.
 
-If no template applies, include a goal or outcome and verifiable acceptance criteria. Add scope and links to related issues when they clarify the work.
+If no template applies, include a goal or outcome and checks that show the work is done. Add scope and related issue links when they add context.
 
-Use a verified GitHub dependency relationship when another issue blocks progress. Use an ordinary issue link for related work that does not block progress.
+Use a verified GitHub dependency relationship when one issue prevents progress on this issue. Use an ordinary issue link for other related work.
 
 Do not add unrequested work, unsupported assumptions, secrets, or private data to the issue.
 
 ## Set issue metadata
 
-Choose an issue type that fits the work. Use `Task`, `Bug`, `Feature`, `Incident`, `Release`, or `Epic` when available.
+Select an issue type that suits the work. Use `Task`, `Bug`, `Feature`, `Incident`, `Release`, or `Epic` when available.
 
-Use existing repository labels that fit the issue. Add one relevant `area:` label when the repository has area labels. Do not invent labels.
+Use existing repository labels that match the issue. Add one related `area:` label when the repository has area labels. Do not invent labels.
 
-Read `gh api orgs/eliware/issue-fields` to find current organization field names, types, and options. Do not reuse stored field IDs.
+Read `gh api orgs/eliware/issue-fields` to find current organization field names, types, and options. Do not use stored field IDs.
 
-Set `Urgency` and `Importance` for every issue. Choose `Urgency` by how soon the team must act. Choose `Importance` by the impact if the work remains incomplete.
+Set `Urgency` and `Importance` for every issue. Select `Urgency` by the time available to start. Select `Importance` by the result if work stays incomplete.
 
-Use `Critical` importance when failure creates severe service, security, or release risk. Use `High` for major user or cross-repository impact. Use `Medium` for normal planned value. Use `Low` for limited or optional value.
+Use `Critical` importance when failure risks an outage, data exposure, or release failure. Use `High` for major user or cross-repository effect. Use `Medium` for standard planned value. Use `Low` for small or optional value.
 
-Set `Effort` to `High`, `Medium`, or `Low` when the issue scope supports an estimate. Do not confuse effort with importance.
+Set `Effort` to `High`, `Medium`, or `Low` when the issue scope supports an estimate. Do not confuse this estimate with importance.
 
-Set `Agent` to the AI role for the next action when it is clear. If no role is clear, leave `Agent` and `Contact` blank and use the repository's existing label for unassigned work.
+Set `Agent` to the AI role for the upcoming action when known. If the role is unknown, keep `Agent` and `Contact` blank and use the repository's label for unassigned work.
 
-Set `Contact` to a valid `codex://threads/<thread-id>` URI only when it points to a thread that contains relevant work.
+Set `Contact` to a valid `codex://threads/<thread-id>` URI only when it points to a Codex chat with related work.
 
 Set `Start date` and `Target date` only when Eli provides or approves those dates. Do not use the issue creation date as a start date.
 
-Set other custom fields only when the issue provides enough information. Do not guess field values.
+Set other custom fields only when issue details support a value. Do not guess field values.
 
 ## Create and verify the issue
 
@@ -68,4 +68,4 @@ Report each created issue in this format:
 - `Dates: start or not set · target or not set`
 - `Blocked by: issue links or none`
 
-State if GitHub could not create the issue. Never report success when creation or metadata verification fails.
+State if GitHub could not create the issue. Do not report success when creation or metadata verification fails.

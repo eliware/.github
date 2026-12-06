@@ -25,11 +25,11 @@ If a check finds a failure caused by your changes, fix it and rerun the check. I
 
 For repositories that build container images, check the Docker Engine. If the engine is stopped, start it and retry the check. Do not stop only because the engine was stopped. Build and smoke-test the image. Stop if the engine cannot start or a required image check fails.
 
-For repositories without TagIt, run all required repository checks. Run `npm test` for npm packages. Fix related failures before committing.
+Run all required repository checks before committing. Run `npm test` in every npm package. Fix related failures and rerun the checks before committing.
 
-For repositories with TagIt, commit and push the changes after edits and other required checks pass. Then run `tagit preflight` immediately. Preflight runs `npm test` and waits for GitHub CI, so do not run a separate `npm test` in this path.
+For repositories with TagIt, commit and push the changes after `npm test` and other required checks pass. Then run `tagit preflight` immediately. Preflight also runs `npm test` and waits for GitHub CI.
 
-If preflight finds an actionable failure, fix it, commit and push the fix, then rerun preflight. Stop if a failure repeats without a safe fix.
+If preflight finds an actionable failure, fix it, rerun `npm test` and other affected checks, commit and push the fix, then rerun preflight. Stop if a failure repeats without a safe fix.
 
 ## Complete
 
