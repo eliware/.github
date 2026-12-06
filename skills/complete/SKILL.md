@@ -35,6 +35,6 @@ If preflight finds an actionable failure, fix it, commit and push the fix, then 
 
 Use `$repo-map` to set this repository's `stage` to `development` when needed. Identify the record by repository name and `package.json` `eliware.id`.
 
-Post each resolved issue's result, commit, and validation proof as a comment. Keep the issue description intact. Edit it only to correct or clarify its requirements. Close an issue only after its requirements and required checks pass. Keep unresolved issues open.
+Post each resolved issue's result, commit, and validation proof as a comment. Edit the issue description only to correct or clarify its requirements. Close an issue only after its requirements and required checks pass. Keep unresolved issues open.
 
 Do not create tags, publish packages or images, or deploy services unless Eli asks.
