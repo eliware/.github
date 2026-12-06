@@ -12,6 +12,7 @@
 - Clarify release, issue, Docker, and validation instructions in the shared skills.
 - Run npm test before committing package changes.
 - Limit the new issue skill to issue creation and verification.
+- Route issue listings through the CEO report and keep the skill read-only.
 
 ## 17.0.1 — 2026-12-04
 
