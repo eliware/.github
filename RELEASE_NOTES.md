@@ -4,12 +4,12 @@
 
 ### Added
 
-- Add a skill to create non-checklist issues with consistent content and metadata.
+- Add a skill to create non-checklist issues with standard details and metadata.
 
 ### Changed
 
 - Set the package and lockfile version to 17.0.2.
-- Refine the bump and complete skills with repository conventions and validation steps.
+- Improve release preparation and issue completion guidance with repository rules and validation steps.
 
 ## 17.0.1 — 2026-12-04
 
