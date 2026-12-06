@@ -16,6 +16,7 @@
 - Clarify repo-map ID authority, write checks, and schema fields.
 - Clarify refactor scan scope, CodeScope results, and repository ID rules.
 - Clarify CodeScope scan proof, item handling, push checks, and repository ID authority.
+- Clarify documentation sources, content moves, and exact-commit preflight checks.
 
 ## 17.0.1 — 2026-12-04
 
