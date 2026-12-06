@@ -5,7 +5,35 @@ description: Query or update repository records in the MySQL repo_map database w
 
 # Manage the repository map
 
-Use this skill when Eli asks you to query or update the repository map in MySQL.
+Use this skill when Eli asks you to query or update the repository map in MySQL. Use it when a separate active skill names a `repo_map` operation.
+
+## Database authority
+
+The numeric `repositories.id` value is the authoritative Eliware ID. The database row ID and Eliware ID must always match.
+
+Match package IDs written as `E-<id>` and IDs in `specs/directives.yaml` to `repositories.id`. Match default port numbers to that ID when repository conventions require it.
+
+When a repository file has a different ID, update the file to match the database. Do not change a database ID to match a repository file.
+
+Do not change database values unless Eli asks for the change or the active skill names the exact fields. Change only those named fields.
+
+When the current task does not include correcting mismatched files, report the mismatch without expanding the task.
+
+## Schema reference
+
+The `repositories` table has `id`, `repository`, `released_version`, `development_version`, `stage`, `description`, `created_at`, and `updated_at` fields.
+
+The `repositories.id` field is an integer primary key. The `repository` field is the unique full name, such as `eliware/discord`. This table has no `name` or `package_id` field.
+
+The `stage` field accepts `not started`, `development`, `refactoring`, `codescope`, `finalization`, `dba`, `marketing`, `qa`, `release`, `deploy`, or `complete`.
+
+The `keywords` table has `repository_id` and `keyword` fields. The `profiles` table has a `profile` field. The `repository_profiles` table has `repository_id` and `profile` fields.
+
+The `dependencies` table has `repository_id` and `dependency_id` fields. Both fields reference `repositories.id`. The first field identifies the dependent repository.
+
+The `exemptions` table has `id`, `repository_id`, `rule_id`, `reason`, `approver`, `created_at`, and `expires_at` fields. The `exemption_paths` table has `id`, `exemption_id`, and `path` fields.
+
+The `exemption_advisories` table has `exemption_id` and `advisory_id` fields. Inspect the schema before using fields that this list does not include.
 
 ## Connect to MySQL
 
@@ -18,6 +46,8 @@ mysql -D repo_map -e "SELECT id, repository, stage FROM repositories ORDER BY id
 ```
 
 Use integer repository IDs without the `E-` prefix. Find an ID by its full repository name before you update a record.
+
+Confirm that a full-name lookup returns exactly one row before using its ID. Do not infer the database ID from a package value.
 
 ## Run SQL from PowerShell
 
@@ -38,11 +68,13 @@ After an SQL error, inspect the affected tables. Earlier DDL statements may have
 
 ## Update repository fields
 
-Update a stage with the repository ID and full name:
+Update a stage with the confirmed repository ID and full name. Keep both values in the condition:
 
 ```sh
-mysql -D repo_map -e "UPDATE repositories SET stage = 'development' WHERE id = 200 AND repository = 'eliware/discord';"
+mysql -D repo_map -e "UPDATE repositories SET stage = 'development' WHERE id = 200 AND repository = 'eliware/discord'; SELECT ROW_COUNT();"
 ```
+
+Continue only when `ROW_COUNT()` returns exactly `1`. Select the same row after the update and confirm the requested value.
 
 Set `stage` to an allowed enum value. The allowed values are `not started`, `development`, `refactoring`, `codescope`, `finalization`, `dba`, `marketing`, `qa`, `release`, `deploy`, and `complete`.
 
@@ -132,4 +164,12 @@ For related data changes, put the SQL statements in one `mysql -D repo_map -e` c
 
 Schema changes such as `ALTER TABLE` can commit automatically. Run each schema change separately and verify it before continuing.
 
-Check the affected rows after an update. When the connection closes before `COMMIT`, MySQL discards uncommitted changes.
+Check the affected row count after each update or delete. Continue only when the count matches the expected number of rows.
+
+Select the changed rows after each update or delete and confirm the requested values. Cancel a transaction when the row count or values do not match expectations.
+
+When a query uses an unfamiliar table or field, inspect it with a read-only command such as `SHOW COLUMNS FROM repositories;`. Do not guess field names after an SQL error.
+
+When a full-name lookup returns no row or multiple rows, stop and report the result. Do not update a row by ID alone when the repository name is known.
+
+When the connection closes before `COMMIT`, MySQL discards uncommitted changes.

@@ -13,6 +13,7 @@
 - Run npm test before committing package changes.
 - Limit the new issue skill to issue creation and verification.
 - Route issue listings through the CEO report and keep the skill read-only.
+- Clarify repo-map ID authority, write checks, and schema fields.
 
 ## 17.0.1 — 2026-12-04
 
