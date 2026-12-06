@@ -63,6 +63,8 @@ Keep credentials, secrets, private data, and runtime state out of Git. The repos
 
 Use the repository skills in the `skills/` directory for their stated tasks. Read each skill before you follow its instructions.
 
+Use the [new issue skill](skills/new-issue/SKILL.md) to create issues other than release checklist issues.
+
 ## Communication
 
 Use repository issues for public questions, bug reports, and work requests. Use the Eliware Discord community for general discussion.
