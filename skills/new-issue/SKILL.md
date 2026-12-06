@@ -7,6 +7,12 @@ description: Create and initialize issues other than release checklist issues.
 
 Use this skill when Eli asks to create an issue. Use `$checklist` for release checklist issues.
 
+## Scope
+
+Create and verify the issue only. Do not modify repository files, run project tests, commit, push, or run TagIt preflight while creating an issue.
+
+Stop after verifying the issue and reporting its link and metadata.
+
 ## Confirm the repository and request
 
 Confirm the target repository from Eli's request. If the repository is unclear, ask Eli before creating an issue.
