@@ -29,6 +29,18 @@ When the report command fails, report the error. Do not report zero open issues 
 
 Inspect each open issue. Fix only issues that prevent this release, as shown by repository tests, specifications, or release requirements. Keep unrelated issues open.
 
+Translate every blocker pass criterion into an observable result. Reproduce the failing user path before the fix when practical. Run the same path after the fix and inspect its output or resulting state.
+
+For reports, commands, generated documents, and other user-visible outputs, run the actual entry point with representative input. Confirm that the result meets the blocker criteria.
+
+For the end-to-end behavior check, mock only external boundaries. Do not mock the changed code or its internal call chain as the only proof that the user path works.
+
+Before you run a live command, inspect its effects. Run a read-only command when the task permits it and access is available. Keep private output out of issue comments and reports.
+
+When a command writes external data, sends messages, publishes, deploys, or may cost money, use a test environment or ask Eli before you run it.
+
+If no safe path can verify a blocker criterion, keep the candidate in finalization and tell Eli what remains unverified. Do not send the candidate to Marketing or QA or mark the blocker resolved from mocks or unrelated tests.
+
 Fix every defect exposed during blocker work. Fix other defects when QA will reject the candidate unless you correct them before Marketing and QA inspect it again.
 
 Do not send a candidate to Marketing or QA while a known release-blocking defect remains.
@@ -45,7 +57,7 @@ Commit and push the fixes after required checks pass. Run `tagit preflight` imme
 
 If preflight finds an actionable failure, fix it, rerun `npm test`, the applicable full smoke test, and affected checks, commit and push the fix, then rerun preflight. Report a blocker when a failure repeats without a safe fix.
 
-Update each resolved issue with the fix and validation proof. Close it only after its requirements pass. Keep unresolved and unrelated issues open.
+Update each resolved issue with the fix, exact validation command, representative input, observed output, and validation proof. Close it only after its requirements pass. Keep unresolved and unrelated issues open.
 
 On Windows, write multiline issue comments in a single-quoted PowerShell here-string and pass a temporary file with `gh issue comment --body-file`. For issue bodies, use `gh issue edit --body-file`. Do not put multiline text inside a quoted `powershell -Command` argument.
 

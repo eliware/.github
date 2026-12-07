@@ -25,6 +25,18 @@ For npm packages, compare the latest stable Git tag with `package.json`'s versio
 
 Make only the requested issue changes and convention fixes that apply to those changes. Update `RELEASE_NOTES.md` in its existing format.
 
+Translate every pass criterion into an observable result. Run the changed user path and inspect its output or resulting state before calling the issue complete.
+
+For reports, commands, generated documents, and other user-visible outputs, run the actual entry point with representative input. Inspect the produced result against the issue requirements.
+
+For the end-to-end behavior check, mock only external boundaries. Do not mock the changed code or its internal call chain as the only proof that the user path works.
+
+Before you run a live command, inspect its effects. Run a read-only command when the task permits it and access is available. Keep private output out of issue comments and reports.
+
+When a command writes external data, sends messages, publishes, deploys, or may cost money, use a test environment or ask Eli before you run it.
+
+If no safe path can verify a pass criterion, keep the issue open and tell Eli what remains unverified. Do not claim the issue is resolved from mocks or unrelated tests.
+
 If a check finds a failure caused by your changes, fix it and rerun the check. If a check finds an unrelated existing failure, do not expand the issue scope silently. Tell Eli and ask if Eli wants it included or filed as a separate issue.
 
 Run all required repository checks. Run `npm test` in every npm package. Then run one full smoke test for each applicable published artifact before committing.
@@ -43,7 +55,7 @@ If preflight finds a failure, fix it. Rerun `npm test`, full smoke, and affected
 
 Use `$repo-map` to set this repository's `stage` to `development` when needed. Identify the record by repository name and `package.json` `eliware.id`.
 
-Post each resolved issue's result, commit, and validation proof as a comment. Edit the issue description only to correct or clarify its requirements. Close an issue only after its requirements and required checks pass. Keep unresolved issues open.
+Post each resolved issue's result, commit, exact validation command, representative input, observed output, and validation proof as a comment. Edit the issue description only to correct or clarify its requirements. Close an issue only after its requirements and required checks pass. Keep unresolved issues open.
 
 On Windows, put multiline comments in a single-quoted PowerShell here-string, save them to a temporary file, and pass the file with `gh issue comment --body-file`. Do not nest issue text inside a quoted `powershell -Command` argument.
 
