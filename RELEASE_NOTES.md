@@ -20,6 +20,7 @@
 - Clarify release-note baselines, history fallback, first-release rules, and validation.
 - Clarify checklist proof lookup, candidate verification, and deployment-specific GitOps steps.
 - Clarify blocker scope, issue reporting, QA fixes, and candidate status resets.
+- Align template publication rules and record developer deployment notes for GitOps.
 - Require end-to-end checks of changed user paths before closing an issue or clearing a blocker.
 
 ## 17.0.1 — 2026-12-04

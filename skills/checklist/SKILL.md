@@ -13,6 +13,8 @@ Read the project instructions, inspect Git status, and confirm the repository, p
 
 Open one release checklist issue in the project repository at Eli's direction. Use the [release checklist template](../../.github/ISSUE_TEMPLATE/release-checklist.yml).
 
+For repositories ending in `-template`, mark publication, deployment, and published-artifact smoke as not applicable, regardless of package profiles.
+
 Keep release scope, candidate SHA, project readiness, and project records in the initial issue body. Keep DBA, Marketing, QA, DevOps, and GitOps results in separate role comments. Keep all role results out of the issue body.
 
 Work only in the confirmed project repository and checklist. Use linked issues as context only. They do not authorize changes to those repositories or issues. Report cross-repository work to Eli.
@@ -93,19 +95,25 @@ Keep the candidate SHA empty until project checks pass. Then record the full pus
 
 Create a DBA comment only when the `database` profile applies or Eli requests the check. When the check does not apply, record why in Project records.
 
-Create a GitOps comment only when `ghcr-published` applies and a matching deployment exists.
+Create a GitOps comment only when `ghcr-published` applies, the repository is not a template, and a matching deployment exists.
 
-When the package includes `ghcr-published` in `package.json` `eliware.apply`, check `/eliware/gitops-k8s` for a matching deployment. Record the lookup result in Project records when no matching deployment exists.
+When a non-template package includes `ghcr-published` in `package.json` `eliware.apply`, check `/eliware/gitops-k8s` for a matching deployment. Record the lookup result in Project records when no matching deployment exists.
 
-When a matching deployment exists, tell GitOps to record the image pin and required configuration, secret, UID/GID, port, or runtime changes in its comment.
+For a template repository, record that GitOps deployment does not apply. Do not require or create a matching deployment.
+
+When a matching deployment exists, inspect the candidate and add deployment notes to Project records before role inspections start. List required image, configuration, secret-name, UID/GID, port, health, or runtime changes. Do not include secret values. State when no special deployment changes apply.
+
+When a matching deployment exists, tell GitOps to record the applied image pin and configuration changes in its comment.
 
 ## Record project readiness
 
 Mark each candidate-specific check complete only when the issue links proof for the current candidate. Record project issues, required documentation, refactoring, CodeScope, `npm test`, CI, TagIt preflight, and full smoke results for applicable published artifacts.
 
-For `ghcr-published`, require full smoke of the candidate image with its configured `ENTRYPOINT` and `CMD`. Verify application startup and documented readiness or one core user path.
+For a non-template `ghcr-published` package, require full smoke of the candidate image with its configured `ENTRYPOINT` and `CMD`. Verify application startup and documented readiness or one core user path.
 
-For `npm-published`, install the candidate tarball in a disposable consumer. Verify documented public entrypoints and one core user path. Helper-module tests, package packing alone, source-only imports, and `npm test` do not count.
+For a non-template `npm-published` package, install the candidate tarball in a disposable consumer. Verify documented public entrypoints and one core user path. Helper-module tests, package packing alone, source-only imports, and `npm test` do not count.
+
+For a template repository, record published-artifact smoke as not applicable.
 
 Read earlier messages in this chat for smoke proof. Accept proof only when it identifies the exact candidate SHA, artifact, command, path, result, and sanitized logs.
 
@@ -121,7 +129,7 @@ Keep the candidate SHA empty until all required candidate checks pass. Confirm t
 
 If a check fails, record the blocker and keep the issue open. Eli coordinates the required reviews. Do not route work through the COO.
 
-Run `npm test` in the project repository after candidate checks and smoke tests pass. Record the result in the checklist.
+After all applicable candidate checks and smoke tests pass, run `npm test` in the project repository. Record the result in the checklist.
 
 After the post-readiness test passes, use `$repo-map` to find this repository by its full name. Use the numeric ID from the matching database row. Do not change the database ID.
 

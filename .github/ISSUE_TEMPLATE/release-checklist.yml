@@ -11,8 +11,10 @@ body:
         body. Record DBA, Marketing, QA, DevOps, and required GitOps results in separate role
         comments. Each role creates its comment when its work starts and updates only its own
         comment. This checklist does not authorize publication or deployment. For published
-        packages, record full smoke proof for the exact candidate and artifact before project
-        readiness passes. Remove the smoke gate when neither published profile applies.
+        packages that are not templates, record full smoke proof for the exact candidate and
+        artifact before project readiness passes. For repositories ending in `-template`, mark
+        publication, deployment, and published-artifact smoke as not applicable, regardless of
+        package profiles. Do not create a GitOps comment for template repositories.
 
   - type: textarea
     id: release-scope
@@ -42,16 +44,19 @@ body:
         - label: Update required documentation and release notes.
         - label: Complete required refactoring and CodeScope checks.
         - label: Pass `npm test`, CI, and TagIt preflight for the candidate SHA.
-        - label: Pass full image or packed-package smoke for each applicable published profile.
+        - label: Pass smoke for each non-template published profile.
 
   - type: textarea
     id: project-records
     attributes:
       label: Project records
-      description: Link the candidate, checks, CodeScope SHAs, smoke proof, and blocker issues.
+      description: Link checks, CodeScope SHAs, smoke proof, deployment notes, and blocker issues.
       placeholder: >-
         Record the SHA, CodeScope results, checks, smoke artifact and command, exercised path,
-        result, sanitized logs, blockers, GitOps lookup result, and links.
+        result, sanitized logs, blockers, GitOps lookup result, deployment notes, and links. For a
+        matching deployment, list required ports, configuration, secret names, UID/GID, health,
+        and runtime changes, or state that no special deployment changes apply. Never list secret
+        values.
     validations:
       required: true
 

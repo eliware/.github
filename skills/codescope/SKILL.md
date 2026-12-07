@@ -41,6 +41,8 @@ After each fix iteration, run `npm test`. Commit the iteration after its tests p
 
 Do not run full smoke tests between scan and fix iterations. After the final scan, run `npm test` and full smoke when this skill changed files.
 
+For repositories ending in `-template`, skip published-artifact smoke tests because publication and deployment do not apply.
+
 For `ghcr-published`, run the candidate image with its configured `ENTRYPOINT` and `CMD`. Verify full application startup and documented readiness or one core user path.
 
 For `npm-published`, install the packed candidate in a disposable consumer. Verify documented public entrypoints and one core user path. Do not count helper-module tests, package packing alone, or source-only imports as full smoke tests.
