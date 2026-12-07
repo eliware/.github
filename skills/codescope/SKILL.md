@@ -15,6 +15,8 @@ Use that report only when its full SHA matches the current `HEAD` and no files h
 
 Read repository instructions and inspect Git status. Preserve unrelated changes.
 
+You may revise a local commit before its first push. Do not rewrite a commit after you push it. Do not force-push. Push later fixes as new commits.
+
 Work only in the confirmed target repository. Use linked issues and references to other repositories as context only. They do not authorize changes to those repositories or issues. Report cross-repository work to Eli and wait for a separate assignment.
 
 Use `$repo-map` to find this repository by its full name and set its `stage` to `codescope` when needed.

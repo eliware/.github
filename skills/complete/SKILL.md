@@ -11,6 +11,8 @@ Use this skill when Eli invokes `$complete` or asks for the complete skill.
 
 Read repository instructions and inspect Git status. Preserve unrelated changes. Read the assigned issues and confirm that they apply to this repository.
 
+You may revise a local commit before its first push. Do not rewrite a commit after you push it. Do not force-push. Push later fixes as new commits.
+
 Work only in the confirmed target repository. Use linked issues and references to other repositories as context only. They do not authorize changes to those repositories or issues. Report cross-repository work to Eli and wait for a separate assignment.
 
 For every development task, follow the rules in `@eliware/test/specs/conventions/` that apply to this repository. Read those files before editing, not only after test failures.

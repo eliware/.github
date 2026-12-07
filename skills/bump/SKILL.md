@@ -11,6 +11,8 @@ Use this skill only when Eli invokes `$bump`.
 
 Read the repository instructions and inspect Git status. Confirm that the project has `package.json`, an npm lockfile, and TagIt. Preserve unrelated changes.
 
+You may revise a local commit before its first push. Do not rewrite a commit after you push it. Do not force-push. Push later fixes as new commits.
+
 Do not run CodeScope during this skill. Run CodeScope only when Eli invokes `$refactor` or `$codescope`.
 
 Find the latest stable Git tag, package version, installed `@eliware/test` version, and release notes at the tag. Stop if you cannot identify these values or restore the tagged notes.

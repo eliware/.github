@@ -11,6 +11,8 @@ Use this skill when Eli invokes `$fix-blockers` or asks to resolve release block
 
 Read repository instructions and inspect Git status. Preserve unrelated changes.
 
+You may revise a local commit before its first push. Do not rewrite a commit after you push it. Do not force-push. Push later fixes as new commits.
+
 Use `$repo-map` to find this repository by its full name and set its `stage` to `finalization` when needed.
 
 Use the numeric ID from the database row that matches the repository name. Use that ID as the authoritative Eliware ID. Do not change the database ID.
