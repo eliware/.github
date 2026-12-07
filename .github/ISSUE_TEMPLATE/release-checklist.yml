@@ -7,14 +7,12 @@ body:
       value: >-
         The project dev agent opens this issue at Eli's direction. Eli directs the workflow. Record
         one candidate SHA at a time and update it after every fix. Repeat affected checks on the new
-        SHA. Remove the DBA section when DBA checks do not apply. Remove the GitOps section
-        when `ghcr-published` is missing. When the package has that profile, check
-        `/eliware/gitops-k8s` for a matching deployment. Keep
-        the GitOps section only when that deployment exists. Record the lookup result in Project
-        records when the section does not apply. This checklist does not authorize publication
-        or deployment. For published packages, record full smoke proof
-        for the exact candidate and artifact before project readiness passes. Remove the smoke gate
-        when neither published profile applies.
+        SHA. Keep release scope, candidate SHA, project readiness, and project records in this issue
+        body. Record DBA, Marketing, QA, DevOps, and required GitOps results in separate role
+        comments. Each role creates its comment when its work starts and updates only its own
+        comment. This checklist does not authorize publication or deployment. For published
+        packages, record full smoke proof for the exact candidate and artifact before project
+        readiness passes. Remove the smoke gate when neither published profile applies.
 
   - type: textarea
     id: release-scope
@@ -57,114 +55,10 @@ body:
     validations:
       required: true
 
-  - type: checkboxes
-    id: dba-checks
-    attributes:
-      label: DBA checks
-      description: Keep this section only when DBA checks apply to the candidate.
-      options:
-        - label: DBA signed off on the current candidate SHA, or linked all blockers.
-
-  - type: textarea
-    id: dba-records
-    attributes:
-      label: DBA records
-      description: Record the candidate SHA, DBA result, findings, and blocker links.
-      placeholder: Record DBA sign-off or the open blocker issues.
-    validations:
-      required: false
-
-  - type: checkboxes
-    id: marketing-checks
-    attributes:
-      label: Marketing checks
-      description: Eli starts Marketing after project readiness and required DBA sign-off.
-      options:
-        - label: Inspect public presentation, Markdown links, and package metadata.
-        - label: Match package, `repo_map` database, and README source values.
-        - label: Sync and verify GitHub and Discord metadata.
-        - label: Record the result for the current candidate SHA and link blockers.
-
-  - type: textarea
-    id: marketing-records
-    attributes:
-      label: Marketing records
-      description: Record the candidate SHA, outcome, sync results, and issue links.
-      placeholder: Record pass, blockers, or unverified checks with links.
-    validations:
-      required: true
-
-  - type: checkboxes
-    id: qa-checks
-    attributes:
-      label: QA checks
-      description: Eli starts QA after Marketing passes the same candidate SHA.
-      options:
-        - label: Complete applicable behavior, convention, package, and readiness checks.
-        - label: Record a QA result for the same candidate SHA that Marketing inspected.
-        - label: Link every release blocker opened in the candidate repository.
-
-  - type: textarea
-    id: qa-records
-    attributes:
-      label: QA records
-      description: Record the candidate SHA, result, coverage, and blocker issue links.
-      placeholder: Record QA results and open blocker issues.
-    validations:
-      required: true
-
-  - type: checkboxes
-    id: release-publication
-    attributes:
-      label: Release publication
-      description: DevOps publishes only after Eli authorizes the exact release action.
-      options:
-        - label: Eli authorized publication for this repository, version, and candidate SHA.
-        - label: "`tagit release` and `tagit release-wait` succeeded."
-        - label: Record the release tag, commit, workflows, and artifact results.
-        - label: Update the `repo_map` database released version and release stage.
-
-  - type: textarea
-    id: publication-records
-    attributes:
-      label: Publication records
-      description: Keep the reviewed candidate SHA separate from the release commit and tag.
-      placeholder: Record the tag, commit, workflow results, and image digest when needed.
-    validations:
-      required: false
-
-  - type: checkboxes
-    id: gitops-deployment
-    attributes:
-      label: GitOps deployment
-      description: >-
-        Keep this section only when `ghcr-published` applies and a matching deployment exists in
-        `/eliware/gitops-k8s`.
-      options:
-        - label: Record the image digest and Eli's approval for the GitOps change.
-        - label: >-
-            Update the image pin and required configuration, secrets, UID/GID values, ports, and
-            runtime settings.
-        - label: Deploy the image by digest and pass workload and Argo CD checks.
-        - label: >-
-            Record the GitOps commit, digest, setting changes, rollout result, and `repo_map`
-            stage.
-
-  - type: textarea
-    id: deployment-records
-    attributes:
-      label: Deployment records
-      description: Record the pinned image, verification results, and rollout status.
-      placeholder: Record the digest, GitOps commit, special settings, checks, and result.
-    validations:
-      required: false
-
   - type: markdown
     attributes:
       value: >-
         Keep this issue open while a required check or blocker remains. For releases with a matching
-        GitOps deployment, GitOps
-        updates the `repo_map` stage to `complete`, records deployment results, and closes this
-        issue.
-        For other releases, DevOps sets the stage to `complete`, records publication results, and
-        closes this issue.
+        GitOps deployment, GitOps updates the `repo_map` stage to `complete`, records deployment
+        results in its role comment, and closes this issue. For other releases, DevOps sets the
+        stage to `complete`, records publication results in its role comment, and closes this issue.

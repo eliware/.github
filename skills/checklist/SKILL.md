@@ -13,25 +13,77 @@ Read the project instructions, inspect Git status, and confirm the repository, p
 
 Open one release checklist issue in the project repository at Eli's direction. Use the [release checklist template](../../.github/ISSUE_TEMPLATE/release-checklist.yml).
 
+Keep release scope, candidate SHA, project readiness, and project records in the initial issue body. Keep DBA, Marketing, QA, DevOps, and GitOps results in separate role comments. Keep all role results out of the issue body.
+
 Work only in the confirmed project repository and checklist. Use linked issues as context only. They do not authorize changes to those repositories or issues. Report cross-repository work to Eli.
 
-On Windows, use a single-quoted PowerShell here-string for multiline issue bodies. Write it to a temporary file and pass it with `gh issue create --body-file` or `gh issue edit --body-file`. Do not embed the body in a quoted `powershell -Command` string.
+On Windows, use a single-quoted PowerShell here-string for multiline issue bodies or comments. Write the text to a temporary file and pass it with `--body-file`. Do not embed issue text in a quoted `powershell -Command` argument.
 
-When editing a checklist section, fetch the body with `gh issue view`, confirm each section marker appears exactly once, and replace only that section. Stop if a marker is missing, duplicated, or out of order. Re-read the issue after the edit and confirm other sections remain unchanged.
+Do not replace the full issue body to update a role result. Each role posts a comment when its work starts, then edits only that comment.
+
+Use these exact comment markers so each role can find its comment:
+
+- DBA: `<!-- eliware-release-checklist:dba -->`
+- Marketing: `<!-- eliware-release-checklist:marketing -->`
+- QA: `<!-- eliware-release-checklist:qa -->`
+- DevOps: `<!-- eliware-release-checklist:devops -->`
+- GitOps: `<!-- eliware-release-checklist:gitops -->`
+
+Post a role comment with `gh issue comment --body-file` when its marker is missing. When the marker exists once, edit that comment by its ID with the GitHub API. Confirm that the authenticated user authored it first. Stop if the marker appears more than once or a different user authored it. Do not edit comments for other roles.
+
+After updating a role comment, read the saved comment by ID. Confirm its marker, role heading, candidate SHA, result, and records. Keep unrelated comments and the issue body unchanged.
+
+Use this PowerShell example to find and edit one role comment. Set `$roleMarker` and `$roleBody` for the current role.
 
 ```powershell
-$body = @'
-## Project readiness
+$owner = 'eliware'
+$repository = 'repository'
+$issueNumber = 123
+$roleMarker = '<!-- eliware-release-checklist:dba -->'
+$roleBody = @'
+<!-- eliware-release-checklist:dba -->
 
-Record verified checks here.
+## DBA review
+
+Candidate SHA:
+Result:
+Checks and findings:
+Blocker links:
 '@
-$bodyPath = Join-Path $env:TEMP ("eliware-checklist-{0}.md" -f [guid]::NewGuid())
-try {
-    Set-Content -LiteralPath $bodyPath -Value $body -Encoding utf8NoBOM
-    gh issue edit 123 --repo eliware/repository --body-file $bodyPath
-    if ($LASTEXITCODE -ne 0) { throw 'Checklist update failed.' }
-} finally {
-    Remove-Item -LiteralPath $bodyPath -ErrorAction SilentlyContinue
+$comments = @(gh api "repos/$owner/$repository/issues/$issueNumber/comments" --paginate --jq '.[] | {id, body, author: .user.login}' | ConvertFrom-Json)
+if ($LASTEXITCODE -ne 0) { throw 'Could not read checklist comments.' }
+$matches = @($comments | Where-Object { $_.body.Contains($roleMarker) })
+if ($matches.Count -gt 1) { throw 'The role marker appears in multiple comments.' }
+
+if ($matches.Count -eq 0) {
+    $bodyPath = Join-Path $env:TEMP ("eliware-checklist-role-{0}.md" -f [guid]::NewGuid())
+    try {
+        Set-Content -LiteralPath $bodyPath -Value $roleBody -Encoding utf8NoBOM
+        gh issue comment $issueNumber --repo "$owner/$repository" --body-file $bodyPath
+        if ($LASTEXITCODE -ne 0) { throw 'Could not create the role comment.' }
+    } finally {
+        Remove-Item -LiteralPath $bodyPath -ErrorAction SilentlyContinue
+    }
+} else {
+    $comment = $matches[0]
+    $login = gh api user --jq .login
+    if ($LASTEXITCODE -ne 0) { throw 'Could not identify the authenticated user.' }
+    if ($comment.author -ne $login) { throw 'The existing role comment belongs to another user.' }
+    $payloadPath = Join-Path $env:TEMP ("eliware-checklist-role-{0}.json" -f [guid]::NewGuid())
+    try {
+        @{ body = $roleBody } | ConvertTo-Json -Compress | Set-Content -LiteralPath $payloadPath -Encoding utf8NoBOM
+        gh api --method PATCH "repos/$owner/$repository/issues/comments/$($comment.id)" --input $payloadPath
+        if ($LASTEXITCODE -ne 0) { throw 'Could not update the role comment.' }
+    } finally {
+        Remove-Item -LiteralPath $payloadPath -ErrorAction SilentlyContinue
+    }
+}
+
+$verifiedComments = @(gh api "repos/$owner/$repository/issues/$issueNumber/comments" --paginate --jq '.[] | {id, body, author: .user.login}' | ConvertFrom-Json)
+if ($LASTEXITCODE -ne 0) { throw 'Could not verify checklist comments.' }
+$verified = @($verifiedComments | Where-Object { $_.body.Contains($roleMarker) })
+if ($verified.Count -ne 1 -or $verified[0].body -ne $roleBody) {
+    throw 'The role comment update could not be verified.'
 }
 ```
 
@@ -39,13 +91,13 @@ Set the title to include the release version.
 
 Keep the candidate SHA empty until project checks pass. Then record the full pushed SHA and update it after every candidate change.
 
-Remove the DBA section when `database` is missing from `package.json` `eliware.apply`. Do not mark removed steps as not applicable.
+Create a DBA comment only when the `database` profile applies or Eli requests the check. When the check does not apply, record why in Project records.
 
-Remove the GitOps section when `ghcr-published` is missing from `package.json` `eliware.apply`.
+Create a GitOps comment only when `ghcr-published` applies and a matching deployment exists.
 
-When the package includes `ghcr-published` in `package.json` `eliware.apply`, check `/eliware/gitops-k8s` for a matching deployment. Keep the GitOps section only when a matching deployment exists. Record the lookup result in project records when the section does not apply.
+When the package includes `ghcr-published` in `package.json` `eliware.apply`, check `/eliware/gitops-k8s` for a matching deployment. Record the lookup result in Project records when no matching deployment exists.
 
-When a matching deployment exists, list its image version pin and required changes to configuration, secrets, UID/GID values, ports, and runtime settings.
+When a matching deployment exists, tell GitOps to record the image pin and required configuration, secret, UID/GID, port, or runtime changes in its comment.
 
 ## Record project readiness
 
@@ -75,4 +127,4 @@ After the post-readiness test passes, use `$repo-map` to find this repository by
 
 Set `stage` to `dba` when `database` applies. Set it to `marketing` when `database` does not apply.
 
-Keep the checklist open for DBA, Marketing, QA, release, and any required GitOps work. Report the issue link, full candidate SHA, repo-map stage, proof links, and remaining checks to Eli.
+Keep the checklist open for DBA, Marketing, QA, release, and any required GitOps work. Report the issue link, full candidate SHA, repo-map stage, proof links, role comments, and remaining checks to Eli.

@@ -58,21 +58,21 @@ The MySQL `repo_map` database stores each repository's released version, develop
 4. Complete project readiness checks and link the results and blocker issues.
 5. Add the full pushed candidate SHA after project checks pass.
 6. Update the SHA after each fix and repeat the affected checks.
-7. Record results for the current candidate SHA in every required section.
-8. Keep the DBA section when DBA checks apply. Get DBA sign-off before Marketing starts.
+7. Record project readiness in the issue body and role results in separate comments.
+8. When DBA checks apply, have DBA record its result before Marketing starts.
 9. Start Marketing after project readiness and required DBA sign-off.
 10. Start QA after Marketing passes the same candidate SHA.
 11. Publish only after Eli authorizes the exact repository, version, candidate, and release action.
-12. Record the release tag, commit, workflow results, and artifact results.
+12. Record the release tag, commit, workflow results, and artifact results in the DevOps comment.
 13. Use `$repo-map` to update the released version and release stage in the `repo_map` database.
 
-Keep the GitOps section only when the package has the `ghcr-published` profile.
-For GHCR releases, record the image digest and Eli's approval for the GitOps change.
-Deploy by digest and record the GitOps commit, checks, rollout result, and `repo_map` stage.
+Keep a GitOps comment only when the package has the `ghcr-published` profile and a matching deployment exists.
+For GHCR releases, record the image digest and Eli's approval in the GitOps comment.
+Deploy by digest and record the GitOps commit, checks, rollout result, and `repo_map` stage in that comment.
 
 Keep the issue open while a required check or blocker remains.
-For GHCR releases, GitOps records deployment results, sets the `repo_map` stage to `complete`, and closes the issue.
-For other releases, DevOps records publication results, sets the stage to `complete`, and closes the issue.
+For GHCR releases, GitOps updates its comment, sets the `repo_map` stage to `complete`, and closes the issue.
+For other releases, DevOps updates its comment, sets the stage to `complete`, and closes the issue.
 
 If GitHub does not offer the checklist, check for templates or template configuration in the target repository.
 If the target repository needs a project-specific release checklist, maintain that checklist in the target repository.
