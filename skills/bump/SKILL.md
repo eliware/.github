@@ -41,7 +41,9 @@ Update package description and keywords only when maintained features changed. M
 
 Run `npm test` after all edits and before committing. Fix any failures caused by the changes, then rerun `npm test`.
 
-Commit and push the package changes after `npm test` passes.
+After `npm test` passes, commit the package changes with the message `Bump to vX.Y.Z`. Replace `X.Y.Z` with the target version. Do not use a release message because this skill prepares a development version and does not release it.
+
+Push the commit after it passes local checks.
 
 Run `tagit preflight` immediately after the push. Mark the work verified only after preflight and GitHub CI pass. Fix actionable failures, then rerun `npm test`, commit and push the fixes, and rerun preflight. Stop if a failure repeats without a safe fix.
 
