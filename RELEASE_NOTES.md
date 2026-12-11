@@ -1,27 +1,22 @@
 # Release Notes
 
-## 17.0.2 — 2026-12-06
+## 18.0.0 — 2026-12-11
 
 ### Added
 
-- Add a skill to create non-checklist issues with standard details and metadata.
+- Add a skill for creating non-checklist issues.
 
 ### Changed
 
-- Set the package and lockfile version to 17.0.2.
-- Clarify release, issue, Docker, and validation instructions in the shared skills.
-- Run npm test before committing package changes.
-- Limit the new issue skill to issue creation and verification.
-- Route issue listings through the CEO report and keep the skill read-only.
-- Clarify repo-map ID authority, write checks, and schema fields.
-- Clarify refactor scan scope, CodeScope results, and repository ID rules.
-- Clarify CodeScope scan proof, item handling, push checks, and repository ID authority.
-- Clarify documentation sources, content moves, and exact-commit preflight checks.
-- Clarify release-note baselines, history fallback, first-release rules, and validation.
-- Clarify checklist proof lookup, candidate verification, and deployment-specific GitOps steps.
-- Clarify blocker scope, issue reporting, QA fixes, and candidate status resets.
-- Align template publication rules and record developer deployment notes for GitOps.
-- Require end-to-end checks of changed user paths before closing an issue or clearing a blocker.
+- Set the package and `@eliware/test` to 18.0.0 and refresh the lockfile.
+- Update package metadata and the README to describe the repository skills.
+- Record role-specific release work in comments and clarify candidate proof requirements.
+- Require behavior checks before issue closure and blocker resolution.
+- Require exact-candidate smoke checks for published packages and define template-specific exceptions.
+- Add repository visibility to repo-map guidance and verify affected rows after database writes.
+- Route issue listings through the CEO report and keep the issue-list skill read-only.
+- Add PowerShell-safe examples for issue updates and repository-map queries.
+- Clarify lifecycle skills for commit handling, release checks, and repository-map updates.
 
 ## 17.0.1 — 2026-12-04
 

@@ -1,15 +1,16 @@
 {
   "name": "@eliware/.github",
-  "version": "17.0.2",
+  "version": "18.0.0",
   "type": "module",
-  "description": "Eliware organization-wide GitHub community health files and profile.",
+  "description": "Organization-wide GitHub community health files, repository skills, and the public profile for Eliware.",
   "keywords": [
     "eliware",
     "github",
     "organization",
     "community-health",
     "issue-templates",
-    "profile"
+    "profile",
+    "repository-skills"
   ],
   "private": true,
   "scripts": {
@@ -23,7 +24,7 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "@eliware/test": "^17.0.0",
+    "@eliware/test": "^18.0.0",
     "yaml": "^2.9.1"
   },
   "jest": {

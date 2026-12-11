@@ -2,7 +2,7 @@
 
 ## @eliware/.github [![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/eliware/.github/blob/main/LICENSE) [![CI](https://github.com/eliware/.github/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/.github/actions/workflows/ci.yaml)
 
-Eliware organization-wide GitHub community health files and profile.
+Organization-wide GitHub community health files, repository skills, and the public profile for Eliware.
 
 ## Table of Contents
 
@@ -22,7 +22,7 @@ Eliware organization-wide GitHub community health files and profile.
 
 ## Features
 
-This repository provides a release checklist template and the public Eliware organization profile.
+This repository provides a release checklist template, repository skills, and the public Eliware organization profile.
 
 ## Requirements
 
