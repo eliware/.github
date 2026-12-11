@@ -4,19 +4,19 @@
 
 ### Added
 
-- Add a skill for creating non-checklist issues.
+- Add a skill for creating issues outside the release checklist workflow.
 
 ### Changed
 
-- Set the package and `@eliware/test` to 18.0.0 and refresh the lockfile.
+- Move release role results from issue fields to separate comments that each role maintains.
+- Require exact-candidate smoke proof for published artifacts and define template exceptions.
+- Require behavior checks and blocker resolution before checklist closure.
+- Add repo-map visibility guidance and verify database writes by row count and saved values.
+- Add PowerShell-safe examples for issue comments and repo-map queries.
+- Update issue listing guidance to use the CEO report and keep the issue-list skill read-only.
+- Clarify commit, release, issue, refactoring, CodeScope, and repo-map skill workflows.
 - Update package metadata and the README to describe the repository skills.
-- Record role-specific release work in comments and clarify candidate proof requirements.
-- Require behavior checks before issue closure and blocker resolution.
-- Require exact-candidate smoke checks for published packages and define template-specific exceptions.
-- Add repository visibility to repo-map guidance and verify affected rows after database writes.
-- Route issue listings through the CEO report and keep the issue-list skill read-only.
-- Add PowerShell-safe examples for issue updates and repository-map queries.
-- Clarify lifecycle skills for commit handling, release checks, and repository-map updates.
+- Set the package and `@eliware/test` to 18.0.0 and refresh the lockfile.
 
 ## 17.0.1 — 2026-12-04
 
