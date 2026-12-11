@@ -48,33 +48,35 @@ Use the [release checklist template](../.github/ISSUE_TEMPLATE/release-checklist
 Follow the [checklist skill](../skills/checklist/SKILL.md) when you open and update the issue.
 Use the [repo-map skill](../skills/repo-map/SKILL.md) to find and update the repository record.
 
-The project's development agent opens the issue at Eli's direction. Eli directs the workflow.
+The project development agent opens the issue at Eli's direction. Eli directs the workflow.
 The checklist does not authorize publication or deployment.
 The MySQL `repo_map` database stores each repository's released version, development version, and workflow stage.
 
-1. Open the target repository's issue chooser.
-2. Select the release checklist when GitHub offers it.
-3. Record the repository, package, version, target branch, and change scope.
-4. Complete project readiness checks and link the results and blocker issues.
-5. Add the full pushed candidate SHA after project checks pass.
-6. Update the SHA after each fix and repeat the affected checks.
-7. Record project readiness in the issue body and role results in separate comments.
-8. When DBA checks apply, have DBA record its result before Marketing starts.
-9. Start Marketing after project readiness and required DBA sign-off.
-10. Start QA after Marketing passes the same candidate SHA.
-11. Publish only after Eli authorizes the exact repository, version, candidate, and release action.
-12. Record the release tag, commit, workflow results, and artifact results in the DevOps comment.
-13. Use `$repo-map` to update the released version and release stage in the `repo_map` database.
+1. If GitHub offers the checklist, select it from the target repository's issue chooser.
+2. Record the repository, package, version, target branch, and release scope in the issue body.
+3. Complete project checks and link their proof and any blocker issues in Project records.
+4. If the package publishes an artifact and the repository is not a template, prove smoke results for the exact candidate and artifact.
+5. If the repository name ends in `-template`, mark publication, deployment, and artifact smoke as not applicable.
+6. When all project checks pass, record the full pushed candidate SHA in the issue body.
+7. When a fix changes the candidate, update its SHA and repeat affected checks.
+8. Keep project readiness and records in the issue body. Keep all role results in separate role comments.
+9. When DBA checks apply, create the DBA comment when that work starts and record its result there.
+10. Start Marketing after project readiness and required DBA sign-off pass for the candidate.
+11. Start QA after Marketing passes for the same candidate.
+12. Publish only after Eli authorizes the repository, version, candidate, and release action.
+13. Record publication results in the DevOps comment.
 
-Keep a GitOps comment only when the package has the `ghcr-published` profile and a matching deployment exists.
-For GHCR releases, record the image digest and Eli's approval in the GitOps comment.
-Deploy by digest and record the GitOps commit, checks, rollout result, and `repo_map` stage in that comment.
+When `database` applies or Eli requests a DBA check, create a DBA comment.
+When no DBA check applies, state why in Project records.
+When `ghcr-published` applies and a matching deployment exists, create a GitOps comment unless the repository name ends in `-template`.
+When a matching GitOps deployment exists, record the image digest, Eli's approval, deployment changes, checks, and rollout result in the GitOps comment.
+When the package has `ghcr-published` and no matching deployment exists, record the lookup result in Project records.
+When a matching deployment exists, deploy by digest and record the GitOps commit and resulting `repo_map` stage.
 
-Keep the issue open while a required check or blocker remains.
-For GHCR releases, GitOps updates its comment, sets the `repo_map` stage to `complete`, and closes the issue.
-For other releases, DevOps updates its comment, sets the stage to `complete`, and closes the issue.
-
-If GitHub does not offer the checklist, check for templates or template configuration in the target repository.
+Keep the issue open while any required check or blocker remains.
+When a matching GitOps deployment exists, GitOps sets the `repo_map` stage to `complete` and closes the issue after deployment passes.
+When no matching GitOps deployment exists, DevOps sets the stage to `complete` and closes the issue after publication passes.
+When GitHub does not offer the checklist, check for a template or template configuration in the target repository.
 If the target repository needs a project-specific release checklist, maintain that checklist in the target repository.
 
 ## View the organization profile
