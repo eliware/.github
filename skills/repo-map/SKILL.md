@@ -21,9 +21,11 @@ When the current task does not include correcting mismatched files, report the m
 
 ## Schema reference
 
-The `repositories` table has `id`, `repository`, `released_version`, `development_version`, `stage`, `description`, `created_at`, and `updated_at` fields.
+The `repositories` table has `id`, `repository`, `released_version`, `development_version`, `stage`, `description`, `visibility`, `created_at`, and `updated_at` fields. The `visibility` field appears after `description` and before `created_at`.
 
 The `repositories.id` field is an integer primary key. The `repository` field is the unique full name, such as `eliware/discord`. This table has no `name` or `package_id` field.
+
+The `visibility` field is an enum with `public` and `private` values. It defaults to `private` and records the repository's GitHub visibility.
 
 The `stage` field accepts `not started`, `development`, `refactoring`, `codescope`, `finalization`, `dba`, `marketing`, `qa`, `release`, `deploy`, or `complete`.
 
