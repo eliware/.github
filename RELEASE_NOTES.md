@@ -9,6 +9,7 @@
 
 ### Changed
 
+- Let the issue-report skill inspect the available repository with tools before reporting.
 - Apply the approved description and keywords to package metadata and the README.
 - Set the package and `@eliware/test` to 19.0.0 and refresh the lockfile.
 
