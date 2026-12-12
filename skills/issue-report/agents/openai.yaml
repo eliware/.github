@@ -1,0 +1,6 @@
+interface:
+  display_name: "Issue Report"
+  short_description: "Report proven issues for a release"
+
+policy:
+  allow_implicit_invocation: false

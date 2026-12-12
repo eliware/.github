@@ -1,0 +1,6 @@
+interface:
+  display_name: "Refactoring Report"
+  short_description: "Report actionable refactoring findings"
+
+policy:
+  allow_implicit_invocation: false

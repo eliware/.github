@@ -1,5 +1,17 @@
 # Release Notes
 
+## 19.0.0 — 2026-12-12
+
+### Added
+
+- Add the issue-report skill for evidence-based release findings.
+- Add the refactoring-report skill for module and test organization findings.
+
+### Changed
+
+- Apply the approved description and keywords to package metadata and the README.
+- Set the package and `@eliware/test` to 19.0.0 and refresh the lockfile.
+
 ## 18.0.0 — 2026-12-11
 
 ### Added
