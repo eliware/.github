@@ -1,13 +1,16 @@
 # Release Notes
 
-## 19.0.1 — 2026-12-16
+## 19.2.0 — 2026-12-16
 
 ### Changed
 
 - Require separate proof for each checklist inspection.
 - Apply the inspection policy to refactoring and full repository inspections.
 - Remove private details from the public inspection policy.
-- Restore the DBA checklist heading and refresh the lockfile.
+- Restore the DBA checklist heading.
+- Update `@eliware/test` to 19.2.0.
+- Scope `glob` and `minimatch` overrides to the test dependency.
+- Refresh the lockfile.
 
 ## 19.0.0 — 2026-12-12
 

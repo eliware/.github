@@ -1,6 +1,6 @@
 {
   "name": "@eliware/.github",
-  "version": "19.0.1",
+  "version": "19.2.0",
   "type": "module",
   "description": "Shared GitHub profile, release checklist template, and repository guidance for Eliware projects.",
   "keywords": [
@@ -23,7 +23,7 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "@eliware/test": "^19.0.0",
+    "@eliware/test": "^19.2.0",
     "yaml": "^2.9.1"
   },
   "jest": {
@@ -79,5 +79,11 @@
       "workspace",
       "private"
     ]
+  },
+  "overrides": {
+    "@eliware/test": {
+      "glob": "14.0.9",
+      "minimatch": "^11.0.13"
+    }
   }
 }
