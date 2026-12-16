@@ -1,5 +1,14 @@
 # Release Notes
 
+## 19.0.1 — 2026-12-16
+
+### Changed
+
+- Require separate proof for each checklist inspection.
+- Apply the inspection policy to refactoring and full repository inspections.
+- Remove private details from the public inspection policy.
+- Restore the DBA checklist heading and refresh the lockfile.
+
 ## 19.0.0 — 2026-12-12
 
 ### Added
