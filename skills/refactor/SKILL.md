@@ -27,9 +27,13 @@ When repository files have a different Eliware ID, update those files only when 
 
 ## Refactor
 
-Run `codescope refactor` only during this skill. Do not run `codescope all` here. Use the separate `$codescope` skill for all-category scans.
+Follow the [inspection policy](../../docs/inspection-policy.md) before each inspection.
 
-Before each scan, confirm that the worktree is clean and record the full `HEAD` SHA. Run the scan against that commit.
+When the Codex approval applies, do a Codex refactoring inspection. Record its inspector, scope, full inspected SHA, and final result.
+
+When the approval ends, run `codescope refactor` during this skill. Use `$codescope` for the full repository inspection.
+
+Before each inspection, confirm that the worktree is clean and record the full `HEAD` SHA. Inspect that commit.
 
 Inspect every CodeScope item against repository instructions, specifications, tests, and the requested scope. Fix each actionable item that can be addressed safely.
 
@@ -45,7 +49,7 @@ For `ghcr-published`, run the candidate image with its configured `ENTRYPOINT` a
 
 For `npm-published`, install the packed candidate in a disposable consumer. Verify documented public entrypoints and one core user path. Do not count helper-module tests, package packing alone, or source-only imports as full smoke tests.
 
-Record the full SHA, artifact identity, command, result, and sanitized logs in the final chat report. If smoke fails, fix the cause and rerun `npm test` and the affected CodeScope scan. Then run full smoke again. Do not push until smoke passes.
+Record the full SHA, artifact identity, command, result, and sanitized logs in the final chat report. If smoke fails, fix the cause and rerun `npm test` and the affected inspection under the inspection policy. Then run full smoke again. Do not push until smoke passes.
 
 Report a pass only when no actionable item remains. Include the full SHA that the final scan inspected and its result.
 

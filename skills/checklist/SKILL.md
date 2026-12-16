@@ -45,7 +45,7 @@ $roleMarker = '<!-- eliware-release-checklist:dba -->'
 $roleBody = @'
 <!-- eliware-release-checklist:dba -->
 
-## DBA review
+## DBAn inspection
 
 Candidate SHA:
 Result:
@@ -121,9 +121,13 @@ If proof is missing, incomplete, failed, or mismatched, run full smoke and recor
 
 Read earlier messages in the current chat for the final `$refactor` and `$codescope` reports.
 
-Require native `codescope refactor` and `codescope all` proof by default. Record the actual report name, full inspected SHA, and final result for each check. These reports can identify commits before the release candidate.
+Follow the [inspection policy](../../docs/inspection-policy.md). Check if the standing approval applies to each inspection.
 
-Accept a replacement only when Eli directly and explicitly approves it for the named check and scope. Record the approved scope, replacement report name, full inspected SHA, and final result. Require separate approval for each check.
+When the approval applies, accept Codex inspections for refactoring and the full repository. Do not request approval for each run.
+
+When the approval ends, require native CodeScope reports for new inspections. Preserve the attribution of prior valid inspections.
+
+Record the actual inspector, report name, scope, full inspected SHA, and final result for each check. These reports can identify commits before the release candidate.
 
 Do not infer a result or SHA from Git history. Do not run or rerun CodeScope during checklist work. If proof or authorization remains missing or ambiguous, mark the affected check unverified and tell Eli what is missing.
 
