@@ -119,11 +119,13 @@ Read earlier messages in this chat for smoke proof. Accept proof only when it id
 
 If proof is missing, incomplete, failed, or mismatched, run full smoke and record its result in the checklist. If smoke fails, record the blocker and keep the checklist open. Do not mark project readiness complete until each required smoke passes.
 
-Read earlier messages in the current chat for the final `$refactor` and `$codescope` reports before marking their proof missing. Use a report only when its command, full SHA, and result are stated.
+Read earlier messages in the current chat for the final `$refactor` and `$codescope` reports.
 
-Record the full SHAs inspected by the final `codescope refactor` and `codescope all` runs, with each result. Those CodeScope runs can use commits before the release candidate.
+Require native `codescope refactor` and `codescope all` proof by default. Record the actual report name, full inspected SHA, and final result for each check. These reports can identify commits before the release candidate.
 
-Do not infer a CodeScope result or SHA from Git history. Do not run or rerun CodeScope during checklist work. If the required report remains missing after checking chat history, mark that proof unverified and tell Eli what is missing.
+Accept a replacement only when Eli directly and explicitly approves it for the named check and scope. Record the approved scope, replacement report name, full inspected SHA, and final result. Require separate approval for each check.
+
+Do not infer a result or SHA from Git history. Do not run or rerun CodeScope during checklist work. If proof or authorization remains missing or ambiguous, mark the affected check unverified and tell Eli what is missing.
 
 Keep the candidate SHA empty until all required candidate checks pass. Confirm that the full candidate SHA matches the pushed `HEAD`. Update the candidate after every change and rerun affected checks against the new candidate.
 
