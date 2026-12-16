@@ -2,11 +2,11 @@
 
 Check the current inspection authorization before starting each inspection. Apply the policy to pending and future work.
 
-When the standing Codex approval applies, use Codex for both inspection scopes. Stop `codescope refactor` and `codescope all`.
+When the current approved scope specifies Codex, use Codex for the covered inspections. Stop `codescope refactor` and `codescope all` during that period.
 
-Use the standing approval without requesting approval for each run. Keep approval details out of public records.
+Use the current authorization without requesting approval for each run. Keep authorization details out of public records.
 
-End the approval for new inspections when Eli confirms receipt or the expected credit grant has verification. End it when Eli revokes approval. Eligibility and a positive balance do not prove receipt.
+Use the standard policy for new inspections after verified expiration or revocation.
 
 When the approval ends, use the native CodeScope commands in their correct inspection skills. Preserve the attribution of prior valid inspections.
 

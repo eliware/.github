@@ -45,7 +45,7 @@ $roleMarker = '<!-- eliware-release-checklist:dba -->'
 $roleBody = @'
 <!-- eliware-release-checklist:dba -->
 
-## DBAn inspection
+## DBA review
 
 Candidate SHA:
 Result:
