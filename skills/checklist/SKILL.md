@@ -13,7 +13,9 @@ Read the project instructions, inspect Git status, and confirm the repository, p
 
 Open one release checklist issue in the project repository at Eli's direction. Use the [release checklist template](../../.github/ISSUE_TEMPLATE/release-checklist.yml).
 
-For repositories ending in `-template`, mark publication, deployment, and published-artifact smoke as not applicable, regardless of package profiles.
+For repositories ending in `-template`, mark deployment and published-artifact smoke as not applicable.
+
+For templates, follow the approved publication workflow when the package profile requires publication.
 
 Keep release scope, candidate SHA, project readiness, and project records in the initial issue body. Keep DBA, Marketing, QA, DevOps, and GitOps results in separate role comments. Keep all role results out of the issue body.
 

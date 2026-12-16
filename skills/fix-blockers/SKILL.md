@@ -47,7 +47,9 @@ Do not send a candidate to Marketing or QA while a known release-blocking defect
 
 Run required repository checks and `npm test` after fixes. Then run one full smoke test for each applicable published artifact before committing.
 
-For repositories ending in `-template`, mark publication and deployment as not applicable, regardless of package profiles. Skip published-artifact smoke tests.
+For repositories ending in `-template`, mark deployment as not applicable. Skip published-artifact smoke tests.
+
+For templates, keep applicable publication checks and the approved publication workflow.
 
 For `ghcr-published` packages, check Docker Engine. Start it if stopped. Build the candidate image and run it with its configured `ENTRYPOINT` and `CMD`. Verify full application startup and documented readiness or one core user path. Do not override the entrypoint. Do not count helper-module tests as full smoke tests.
 

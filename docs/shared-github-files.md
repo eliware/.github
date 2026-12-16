@@ -56,15 +56,16 @@ The MySQL `repo_map` database stores each repository's released version, develop
 2. Record the repository, package, version, target branch, and release scope in the issue body.
 3. Complete project checks and link their proof and any blocker issues in Project records.
 4. If the package publishes an artifact and the repository is not a template, prove smoke results for the exact candidate and artifact.
-5. If the repository name ends in `-template`, mark publication, deployment, and artifact smoke as not applicable.
-6. When all project checks pass, record the full pushed candidate SHA in the issue body.
-7. When a fix changes the candidate, update its SHA and repeat affected checks.
-8. Keep project readiness and records in the issue body. Keep all role results in separate role comments.
-9. When DBA checks apply, create the DBA comment when that work starts and record its result there.
-10. Start Marketing after project readiness and required DBA sign-off pass for the candidate.
-11. Start QA after Marketing passes for the same candidate.
-12. Publish only after Eli authorizes the repository, version, candidate, and release action.
-13. Record publication results in the DevOps comment.
+5. If the repository name ends in `-template`, mark deployment and artifact smoke as not applicable.
+6. If a template has a published profile, follow its approved publication workflow.
+7. When all project checks pass, record the full pushed candidate SHA in the issue body.
+8. When a fix changes the candidate, update its SHA and repeat affected checks.
+9. Keep project readiness and records in the issue body. Keep all role results in separate role comments.
+10. When DBA checks apply, create the DBA comment when that work starts and record its result there.
+11. Start Marketing after project readiness and required DBA sign-off pass for the candidate.
+12. Start QA after Marketing passes for the same candidate.
+13. Publish only after Eli authorizes the repository, version, candidate, and release action.
+14. Record publication results in the DevOps comment.
 
 When `database` applies or Eli requests a DBA check, create a DBA comment.
 When no DBA check applies, state why in Project records.
