@@ -1,11 +1,11 @@
 ---
 name: repo-map
-description: Query or update repository records in the MySQL repo_map database when Eli requests repo-map work.
+description: Query and update repository records with the repo-map CLI, using direct MySQL only when the CLI cannot complete an approved operation.
 ---
 
 # Manage the repository map
 
-Use this skill when Eli asks you to query or update the repository map in MySQL. Use it when a separate active skill names a `repo_map` operation.
+Use this skill when Eli asks you to query or update the repository map. Use it when a separate active skill names a repository map operation.
 
 ## Database authority
 
@@ -37,6 +37,46 @@ The `exemptions` table has `id`, `repository_id`, `rule_id`, `reason`, `approver
 
 The `exemption_advisories` table has `exemption_id` and `advisory_id` fields. Inspect the schema before using fields that this list does not include.
 
+## Use the repository map CLI
+
+Use the globally available `repo-map` command for reads and changes first. Run `repo-map --help` to inspect supported commands.
+
+Run `repo-map doctor` to check the connection when a command fails. Read records with `repo-map list --json`, `repo-map pending --json`, or `repo-map inspect owner/repository --json`. Replace `owner/repository` with the full name.
+
+Use `repo-map profiles --json` and `repo-map stages --json` to inspect allowed values. Use `repo-map history ID --json` to inspect recorded changes.
+
+Before changing a record, inspect its full name and numeric ID. Match the ID to the repository conventions. Use only the fields that the task authorizes.
+
+## Preview and apply changes
+
+Prepare the operation body as JSON. Store temporary files outside Git. For an update, use this shape with the verified ID and requested fields.
+
+```json
+{ "id": 123, "fields": { "stage": "development" } }
+```
+
+Run the preview and save its output:
+
+```powershell
+repo-map update --input $inputFile --preview --json | Set-Content -Encoding utf8 $planFile
+```
+
+Inspect the saved plan. Confirm the target and every proposed change. Stop if the plan differs from the request.
+
+Apply the approved plan:
+
+```powershell
+repo-map update --apply $planFile --json
+```
+
+Inspect the record again to verify the saved values. Check the record and history before retrying an uncertain apply. Use the same request ID for a safe retry.
+
+Use `keywords` or `profiles-set` with an ID, mode, and values. Use `dependency` with an ID, mode, and dependency ID. Preview each operation before applying it.
+
+## Use direct MySQL only as a fallback
+
+If the CLI is unavailable, fails because the server is unavailable, or lacks the required operation, use the configured MySQL client for the approved task. Record why you needed the fallback. Do not bypass an access denial, validation failure, or conflicting change. Resolve the cause first.
+
 ## Connect to MySQL
 
 The `mysql -e` command has preconfigured credentials and a server connection. Do not add credentials or connection details to commands or files.
@@ -53,7 +93,7 @@ Confirm that a full-name lookup returns exactly one row before using its ID. Do 
 
 ## Run SQL from PowerShell
 
-When you run SQL from PowerShell, use a single-quoted here-string for queries with quotes, backticks, or multiple statements:
+When you run fallback SQL from PowerShell, use a single-quoted here-string for queries with quotes, backticks, or multiple statements:
 
 ```powershell
 $sql = @'
