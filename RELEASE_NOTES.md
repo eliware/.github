@@ -1,12 +1,14 @@
 # Release Notes
 
-## 20.0.0 — 2026-12-16
+## 20.0.0 — 2026-12-17
 
 ### Changed
 
 - Allow approved publication workflows for template packages with published profiles.
 - Exclude template deployments and artifact smoke tests.
 - Align checklist and inspection guidance for templates.
+- Prefer the repo-map CLI for repository records and changes.
+- Use direct MySQL access only when the CLI cannot complete the approved operation.
 - Update `@eliware/test` to 20.0.0.
 
 ## 19.2.0 — 2026-12-16

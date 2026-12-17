@@ -52,6 +52,9 @@ The project development agent opens the issue at Eli's direction. Eli directs th
 The checklist does not authorize publication or deployment.
 The MySQL `repo_map` database stores each repository's released version, development version, and workflow stage.
 
+Use `repo-map inspect owner/repository --json` to read a record. Replace `owner/repository` with the repository name.
+Use the repo-map skill to preview changes before applying them. Use direct MySQL only when the CLI cannot complete the approved operation.
+
 1. If GitHub offers the checklist, select it from the target repository's issue chooser.
 2. Record the repository, package, version, target branch, and release scope in the issue body.
 3. Complete project checks and link their proof and any blocker issues in Project records.
