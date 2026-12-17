@@ -1,6 +1,6 @@
 {
   "name": "@eliware/.github",
-  "version": "20.0.0",
+  "version": "20.0.1",
   "type": "module",
   "description": "Shared GitHub profile, release checklist template, and repository guidance for Eliware projects.",
   "keywords": [

@@ -1,5 +1,11 @@
 # Release Notes
 
+## 20.0.1 — 2026-12-17
+
+### Changed
+
+- Refresh the lockfile with dependency updates.
+
 ## 20.0.0 — 2026-12-17
 
 ### Changed
