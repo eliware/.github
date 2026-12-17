@@ -1,12 +1,13 @@
 # Release Notes
 
-## 19.2.1 — 2026-12-16
+## 20.0.0 — 2026-12-16
 
 ### Changed
 
 - Allow approved publication workflows for template packages with published profiles.
-- Keep deployment and artifact smoke outside the template release workflow.
+- Exclude template deployments and artifact smoke tests.
 - Align checklist and inspection guidance for templates.
+- Update `@eliware/test` to 20.0.0.
 
 ## 19.2.0 — 2026-12-16
 
