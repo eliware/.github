@@ -139,7 +139,7 @@ If proof is missing, incomplete, failed, or mismatched, run full smoke and recor
 
 Read earlier messages in the current chat for the final `$refactor` and `$codescope` reports.
 
-For infrastructure repositories or workspaces without scripts or JavaScript code, mark `codescope refactor` as not applicable only when the inventory confirms the scope.
+For infrastructure repositories and other workspaces, mark `codescope refactor` as not applicable only when no scripts or JavaScript code exist.
 
 Record the repository inventory and applicable configuration in Project records. Require the separate `codescope all` report regardless of refactor applicability.
 
