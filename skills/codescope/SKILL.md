@@ -49,7 +49,7 @@ For each item that you do not fix, record why it is not actionable. Cite the mat
 
 After each fix iteration, run `npm test`. Commit the iteration after its tests pass. Repeat the scan until no actionable item remains or no safe fix remains.
 
-Do not run full smoke tests between scan and fix iterations. After the final scan, run `npm test` and full smoke when this skill changed files.
+Do not run full smoke tests between scan and fix iterations. If this skill changed files, run full smoke after the final scan.
 
 For repositories ending in `-template`, skip published-artifact smoke tests. Deployment does not apply.
 
@@ -67,7 +67,7 @@ Run `tagit preflight` immediately after the push when TagIt applies. If a prefli
 
 ## Complete
 
-After CodeScope work and required checks pass, use `$repo-map` to set this repository's `stage` to `finalization`. Run `npm test` in this repository.
+After CodeScope work and required checks pass, use `$repo-map` to set this repository's `stage` to `finalization`.
 
 Write a final status report in this chat so later tasks can find it. Include the final scanned SHA, command and result, what you did with each CodeScope item, changed commits, validation and preflight results, repository stage, and blockers.
 

@@ -88,7 +88,7 @@ When the candidate changes, mark prior Marketing and QA results incomplete until
 
 ## Complete
 
-After all release blockers pass required checks, run `npm test` in this repository and record the result in the checklist.
+Record the test result from the last passing validation of the exact candidate SHA.
 
 Use `$repo-map` to find this repository by its full name. Use the numeric ID from the matching database row. Do not change the database ID.
 

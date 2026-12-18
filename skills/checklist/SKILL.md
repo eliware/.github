@@ -155,9 +155,9 @@ Keep the candidate SHA empty until all required candidate checks pass. Confirm t
 
 If a check fails, record the blocker and keep the issue open. Eli coordinates the required reviews. Do not route work through the COO.
 
-After all applicable candidate checks and smoke tests pass, run `npm test` in the project repository. Record the result in the checklist.
+Record the passing test and CI results from TagIt preflight for the exact candidate SHA. Do not repeat passing checks for an unchanged candidate.
 
-After the post-readiness test passes, use `$repo-map` to find this repository by its full name. Use the numeric ID from the matching database row. Do not change the database ID.
+After all required checks pass, use `$repo-map` to find this repository by its full name. Use the numeric ID from the matching database row. Do not change the database ID.
 
 Set `stage` to `dba` when `database` applies. Set it to `marketing` when `database` does not apply.
 

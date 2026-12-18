@@ -35,7 +35,7 @@ Do not run CodeScope during this skill. Run CodeScope only when Eli invokes `$re
 
 Run the repository's required documentation checks. Fix issues caused by the changes.
 
-Run `npm test` after the documentation checks pass. Fix related failures and rerun the test before committing.
+If documentation changed, run `npm test` after the documentation checks pass. Fix related failures and rerun the test before committing.
 
 Commit and push the documentation changes after required checks pass. Run `tagit preflight` immediately after the push when TagIt applies.
 
