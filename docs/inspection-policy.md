@@ -1,17 +1,11 @@
 # Inspection policy
 
-Check the current inspection authorization before starting each inspection. Apply the policy to pending and future work.
+Run `codescope refactor` through the refactor skill. Run `codescope all` through the codescope skill.
 
-When the current approved scope specifies Codex, use Codex for the covered inspections. Stop `codescope refactor` and `codescope all` during that period.
+Record each report separately. Include the actual reviewer, report name, scope, full inspected commit SHA, and final result.
 
-Use the current authorization without requesting approval for each run. Keep authorization details out of public records.
+Preserve the attribution of prior valid inspections. Mark incomplete or ambiguous proof unverified.
 
-Use the standard policy for new inspections after verified expiration or revocation.
-
-When the approval ends, use the native CodeScope commands in their correct inspection skills. Preserve the attribution of prior valid inspections.
-
-When the policy status is unclear, mark it unverified. Ask Eli to confirm the status before starting an inspection.
-
-Record each inspection separately. Record the actual `reviewer`, report name, scope, full inspected commit SHA, and final result. Mark incomplete or ambiguous proof unverified.
+Keep checklist, marketing, QA, and release work read-only with respect to CodeScope. Read the saved reports during those tasks.
 
 Preserve all other checks. An inspection of one scope does not satisfy the other scope.

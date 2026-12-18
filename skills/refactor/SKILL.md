@@ -37,9 +37,7 @@ When repository files have a different Eliware ID, update those files only when 
 
 Follow the [inspection policy](../../docs/inspection-policy.md) before each inspection.
 
-When the Codex approval applies, do a Codex refactoring inspection. Record its inspector, scope, full inspected SHA, and final result.
-
-When the approval ends, run `codescope refactor` during this skill. Use `$codescope` for the full repository inspection.
+Run `codescope refactor` during this skill. Use `$codescope` for the full repository inspection.
 
 Before each inspection, confirm that the worktree is clean and record the full `HEAD` SHA. Inspect that commit.
 

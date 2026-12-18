@@ -139,11 +139,9 @@ If proof is missing, incomplete, failed, or mismatched, run full smoke and recor
 
 Read earlier messages in the current chat for the final `$refactor` and `$codescope` reports.
 
-Follow the [inspection policy](../../docs/inspection-policy.md). Check if the standing approval applies to each inspection.
+Follow the [inspection policy](../../docs/inspection-policy.md). Require separate native CodeScope reports for new inspections.
 
-When the approval applies, accept Codex inspections for refactoring and the full repository. Do not request approval for each run.
-
-When the approval ends, require native CodeScope reports for new inspections. Preserve the attribution of prior valid inspections.
+Preserve the attribution of prior valid inspections.
 
 Record the actual inspector, report name, scope, full inspected SHA, and final result for each check. These reports can identify commits before the release candidate.
 
