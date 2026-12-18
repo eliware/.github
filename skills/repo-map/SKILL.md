@@ -49,29 +49,54 @@ Before changing a record, inspect its full name and numeric ID. Match the ID to 
 
 ## Preview and apply changes
 
-Prepare the operation body as JSON. Store temporary files outside Git. For an update, use this shape with the verified ID and requested fields.
+Use the administrator token only in the approved environment. Keep tokens out of commands, logs, and Git.
+
+Prepare one JSON input file outside Git. Use `--stdin` for input from a pipeline. Do not use both input methods.
+
+For an update, include the verified ID and only the approved fields. The example uses ID 1234.
 
 ```json
-{ "id": 123, "fields": { "stage": "development" } }
+{ "id": 1234, "fields": { "stage": "development" } }
 ```
 
-Run the preview and save its output:
+Preview the change and save the signed plan outside Git.
 
 ```powershell
 repo-map update --input $inputFile --preview --json | Set-Content -Encoding utf8 $planFile
 ```
 
-Inspect the saved plan. Confirm the target and every proposed change. Stop if the plan differs from the request.
+Inspect the target and every proposed difference. Stop if the plan differs from the request. Keep the plan private.
 
-Apply the approved plan:
+Apply the saved plan with a unique request ID.
 
 ```powershell
-repo-map update --apply $planFile --json
+repo-map update --apply $planFile --request-id $requestId --json
 ```
 
-Inspect the record again to verify the saved values. Check the record and history before retrying an uncertain apply. Use the same request ID for a safe retry.
+Use one request ID for each approval. If the response is missing, check the record and history. Retry with the same plan and ID.
 
-Use `keywords` or `profiles-set` with an ID, mode, and values. Use `dependency` with an ID, mode, and dependency ID. Preview each operation before applying it.
+Approvals expire after five minutes. If the record changed or the approval expired, read the record again and request a new preview.
+
+Include the snapshot revision as `expectedRevision` when the change must reject changes since the snapshot. Do not bypass a conflict with direct SQL.
+
+Inspect the record after applying the plan. Remove temporary input and plan files when verification is complete.
+
+## Other CLI operations
+
+Use the same preview and apply process with the matching command and input.
+
+- Use `keywords` or `profiles-set` with `id`, `mode`, and `values`. Modes are `add`, `remove`, and `replace`.
+- Use `dependency` with `id`, `dependency_id`, and `mode`. Include `confirm: true` for removal.
+- Use `exemption` with `id`, `mode`, and `exemption`. Modes are `create`, `edit`, and `revoke`.
+- Include `confirm: true` for revocation. Include `confirmScope: true` only if Eli approved clearing path limits.
+- Omit exemption paths or advisories to preserve them. Do not broaden an exemption without Eli's approval.
+- Use `archive` or `restore` only when Eli authorizes the change.
+
+Use `repo-map progress VERSION` for exact version coverage. Add `--line` for a major and minor release line.
+
+Use `order`, `ready`, or `blocked` with `--targets FILE` for release planning. Include each candidate's full SHA and package identity.
+
+Use `--policy FILE` with approved deployment records when the task requires deployment coverage. Publication alone does not verify deployment.
 
 ## Use direct MySQL only as a fallback
 
@@ -146,7 +171,7 @@ Keywords do not use a lookup table. Keep them lowercase. Remove duplicate values
 
 ## Update profiles
 
-Store each profile link in `repository_profiles`. The `profiles` table lists allowed values. It contains `repository`.
+Store each profile link in `repository_profiles`. The `profiles` table lists allowed values.
 
 ```sh
 mysql -D repo_map -e "SELECT profile FROM profiles ORDER BY profile;"
