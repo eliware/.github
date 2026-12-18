@@ -11,7 +11,9 @@ Use this skill only when Eli invokes `$bump`.
 
 Before task work, use `$repo-map` to inspect the repository record.
 
-Set `stage` to `development` when needed. Verify the saved stage before continuing.
+If the stage is `not started` or any value other than `development`, set it to `development`.
+
+Verify `development` with a new repository lookup before running package commands or editing package files.
 
 Keep the current stage when a required check fails.
 
