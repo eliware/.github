@@ -7,6 +7,14 @@ description: Complete issue work, validate changes, update release notes, and cl
 
 Use this skill when Eli invokes `$complete` or asks for the complete skill.
 
+## Start the workflow
+
+Before task work, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `development` when needed. Verify the saved stage before continuing.
+
+Keep the current stage when a required check fails.
+
 ## Check before work
 
 Read repository instructions and inspect Git status. Preserve unrelated changes. Read the assigned issues and confirm that they apply to this repository.
@@ -81,3 +89,11 @@ try {
 ```
 
 Do not create tags, publish packages or images, or deploy services unless Eli asks.
+
+## Verify the final stage
+
+When all required checks pass, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `development` after all required checks pass. Verify the saved stage and report it.
+
+If a required check fails, keep the current stage and report the blocker.

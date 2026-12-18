@@ -7,6 +7,14 @@ description: Prepare an npm package release and set its repository stage to deve
 
 Use this skill only when Eli invokes `$bump`.
 
+## Start the workflow
+
+Before task work, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `development` when needed. Verify the saved stage before continuing.
+
+Keep the current stage when a required check fails.
+
 ## Check the repository
 
 Read the repository instructions and inspect Git status. Confirm that the project has `package.json`, an npm lockfile, and TagIt. Preserve unrelated changes.
@@ -54,3 +62,11 @@ After preflight passes, use `$repo-map` to set this repository's `stage` to `dev
 Report the prior tag, test package version, target version, changed files, commit SHA, push status, preflight result, repository map versions, stage, and blockers.
 
 Do not create tags, publish packages or images, or run `tagit release`.
+
+## Verify the final stage
+
+When all required checks pass, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `development` after all required checks pass. Verify the saved stage and report it.
+
+If a required check fails, keep the current stage and report the blocker.

@@ -7,6 +7,14 @@ description: Apply safe fixes for refactoring issues and report the final scan r
 
 Use this skill when Eli invokes `$refactor` or asks for the refactor skill.
 
+## Start the workflow
+
+Before task work, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `refactoring` when needed. Verify the saved stage before continuing.
+
+Keep the current stage when a required check fails.
+
 ## Start
 
 Read earlier messages in this chat before starting a scan. Check for a final refactor report.
@@ -62,3 +70,11 @@ After refactoring and required checks pass, use `$repo-map` to set this reposito
 Write a final status report in this chat so later tasks can find it. Include the final scanned SHA, command and result, what you did with each CodeScope item, changed commits, validation and preflight results, repository stage, and blockers.
 
 When a later task needs refactor proof, read earlier messages in this chat before reporting it missing or asking Eli. Use the final report when it applies to the requested candidate.
+
+## Verify the final stage
+
+When all required checks pass, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `codescope` after all required checks pass. Verify the saved stage and report it.
+
+If a required check fails, keep the current stage and report the blocker.

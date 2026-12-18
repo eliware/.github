@@ -7,6 +7,14 @@ description: Inspect CodeScope results, apply safe fixes, and report the final s
 
 Use this skill when Eli invokes `$codescope` or asks for the Codescope skill.
 
+## Start the workflow
+
+Before task work, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `codescope` when needed. Verify the saved stage before continuing.
+
+Keep the current stage when a required check fails.
+
 ## Start
 
 Read earlier messages in this chat before starting a scan. Check for a prior `codescope all` report.
@@ -66,3 +74,11 @@ After CodeScope work and required checks pass, use `$repo-map` to set this repos
 Write a final status report in this chat so later tasks can find it. Include the final scanned SHA, command and result, what you did with each CodeScope item, changed commits, validation and preflight results, repository stage, and blockers.
 
 When a later task needs CodeScope proof, read earlier messages in this chat before reporting it missing or asking Eli. Use the final report when it applies to the requested candidate.
+
+## Verify the final stage
+
+When all required checks pass, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `finalization` after all required checks pass. Verify the saved stage and report it.
+
+If a required check fails, keep the current stage and report the blocker.

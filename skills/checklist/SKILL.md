@@ -7,6 +7,14 @@ description: Open a project release checklist and record verified readiness proo
 
 Use this skill when the project dev agent opens a release checklist at Eli's direction.
 
+## Start the workflow
+
+Before task work, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `finalization` when needed. Verify the saved stage before continuing.
+
+Keep the current stage when a required check fails.
+
 ## Prepare the issue
 
 Read the project instructions, inspect Git status, and confirm the repository, package, version, target branch, scope, and applicable profiles.
@@ -144,3 +152,11 @@ After the post-readiness test passes, use `$repo-map` to find this repository by
 Set `stage` to `dba` when `database` applies. Set it to `marketing` when `database` does not apply.
 
 Keep the checklist open for DBA, Marketing, QA, release, and any required GitOps work. Report the issue link, full candidate SHA, repo-map stage, proof links, role comments, and remaining checks to Eli.
+
+## Verify the final stage
+
+When all required checks pass, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `dba` when the database profile applies. If the database profile does not apply, set it to `marketing`. Verify the saved stage and report it.
+
+If a required check fails, keep the current stage and report the blocker.

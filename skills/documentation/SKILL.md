@@ -7,6 +7,14 @@ description: Maintain accurate end-user documentation in a repository.
 
 Use this skill when Eli invokes `$documentation` or asks for documentation work.
 
+## Start the workflow
+
+Before task work, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `finalization` when needed. Verify the saved stage before continuing.
+
+Keep the current stage when a required check fails.
+
 Read repository instructions and the applicable Eliware Test conventions before editing. Read the current documentation and compare its claims with maintained code, configuration, schemas, package scripts, workflows, and tests.
 
 You may revise a local commit before its first push. Do not rewrite a commit after you push it. Do not force-push. Push later fixes as new commits.
@@ -38,3 +46,11 @@ If preflight finds an actionable failure, fix it, rerun `npm test` and affected 
 Use `$repo-map` to keep this repository's `stage` at `finalization` when the work is complete.
 
 Report changed file paths, the full commit SHA, checks and results, exact-commit preflight and CI results, repository stage, and blockers.
+
+## Verify the final stage
+
+When all required checks pass, use `$repo-map` to inspect the repository record.
+
+Set `stage` to `finalization` after all required checks pass. Verify the saved stage and report it.
+
+If a required check fails, keep the current stage and report the blocker.
