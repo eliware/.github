@@ -29,7 +29,15 @@ Find the latest stable Git tag, package version, installed `@eliware/test` versi
 
 ## Update the package
 
-Run `npm outdated` to find dependencies with newer versions, such as development dependencies and `@eliware/test`. Install the latest version of each declared dependency. Run `npm update` and `npm install`.
+Run `npm outdated` to identify newer dependency versions.
+
+Install each declared dependency with its `@latest` tag. Preserve each dependency's existing section in `package.json`.
+
+Run `npm update` and `npm install` after the explicit installs.
+
+Compare each declared dependency and its lockfile version with the registry's latest version. Use `npm view PACKAGE version` for each package.
+
+Preserve scoped overrides. If an override or dependency prevents the latest version, report the incompatibility. Do not silently keep an older major version.
 
 Set the target version from the latest stable tag and installed `@eliware/test` version:
 
