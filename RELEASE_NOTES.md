@@ -1,10 +1,11 @@
 # Release Notes
 
-## 20.0.1 — 2026-12-17
+## 20.1.0 — 2026-12-17
 
 ### Changed
 
-- Refresh the lockfile with dependency updates.
+- Update `@eliware/test` to 20.1.0.
+- Refresh the dependency lockfile.
 
 ## 20.0.0 — 2026-12-17
 
