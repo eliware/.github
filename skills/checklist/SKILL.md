@@ -119,7 +119,15 @@ When a matching deployment exists, tell GitOps to record the applied image pin a
 
 Mark each candidate-specific check complete only when the issue links proof for the current candidate. Record project issues, required documentation, refactoring, CodeScope, `npm test`, CI, TagIt preflight, and full smoke results for applicable published artifacts.
 
-For a non-template `ghcr-published` package, require full smoke of the candidate image with its configured `ENTRYPOINT` and `CMD`. Verify application startup and documented readiness or one core user path.
+For a singleton Discord bot, build the candidate image and run its configured command without credentials.
+
+Accept the expected failure for missing Discord or SQL configuration only when no imports are missing.
+
+Record the command, image identity, sanitized output, and result. Mark connected readiness unverified.
+
+Do not start a second production bot for smoke verification.
+
+For other non-template `ghcr-published` packages, require full smoke of the candidate image with its configured `ENTRYPOINT` and `CMD`. Verify application startup and documented readiness or one core user path.
 
 For a non-template `npm-published` package, install the candidate tarball in a disposable consumer. Verify documented public entrypoints and one core user path. Helper-module tests, package packing alone, source-only imports, and `npm test` do not count.
 
