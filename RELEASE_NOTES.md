@@ -1,5 +1,18 @@
 # Release Notes
 
+## 21.0.0 — 2026-12-19
+
+### Changed
+
+- Update `@eliware/test` to 21.0.0 and refresh the dependency lockfile.
+- Align the scoped `minimatch` override with the test dependency.
+- Use signed repo-map CLI changes and document rollback and recovery.
+- Set and verify repository stages at skill boundaries.
+- Require the latest declared dependencies during bumps.
+- Restore native CodeScope reviews and clarify refactor applicability.
+- Document singleton Discord smoke verification.
+- Use passing candidate checks across release skills.
+
 ## 20.1.0 — 2026-12-17
 
 ### Changed
