@@ -81,6 +81,16 @@ Include the snapshot revision as `expectedRevision` when the change must reject 
 
 Inspect the record after applying the plan. Remove temporary input and plan files when verification is complete.
 
+## Failed and uncertain changes
+
+If an apply fails, the transaction discards its business changes. The audit record can record the failed request.
+
+If the outcome is uncertain, inspect the record and history before retrying. Use the same request ID and signed plan for a safe retry.
+
+To restore prior values after a commit, request a new approved preview for the affected fields. Apply the new plan with a new request ID.
+
+Preserve audit records. Do not use direct SQL to change committed values or bypass a conflict.
+
 ## Other CLI operations
 
 Use the same preview and apply process with the matching command and input.
