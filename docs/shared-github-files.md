@@ -71,13 +71,13 @@ Use the repo-map CLI to preview changes before applying them.
 When `database` applies or Eli requests a DBA check, create a DBA comment.
 When no DBA check applies, state why in Project records.
 When `ghcr-published` applies and a matching deployment exists, create a GitOps comment unless the repository name ends in `-template`.
-When a matching GitOps deployment exists, record the image digest, Eli's approval, deployment changes, checks, and rollout result in the GitOps comment.
+When a non-template repository has a matching deployment, record the image digest, Eli's approval, deployment changes, checks, and rollout result in the GitOps comment.
 When the package has `ghcr-published` and no matching deployment exists, record the lookup result in Project records.
-When a matching deployment exists, deploy by digest and record the GitOps commit and resulting `repo_map` stage.
+When a non-template repository has a matching deployment, deploy by digest and record the GitOps commit and resulting `repo_map` stage.
 
 Keep the issue open while any required check or blocker remains.
-When a matching GitOps deployment exists, GitOps sets the `repo_map` stage to `complete` and closes the issue after deployment passes.
-When no matching GitOps deployment exists, DevOps sets the stage to `complete` and closes the issue after publication passes.
+When a non-template repository has a matching deployment, GitOps sets the `repo_map` stage to `complete` and closes the issue after deployment passes.
+When deployment does not apply, DevOps sets the stage to `complete` and closes the issue after publication passes.
 When GitHub does not offer the checklist, check for a template or template configuration in the target repository.
 If the target repository needs a project-specific release checklist, maintain that checklist in the target repository.
 
