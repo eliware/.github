@@ -15,7 +15,6 @@ Read [README.md](README.md), [docs/README.md](docs/README.md), and [specs/README
 ## Development
 
 Keep the shared-file guide accurate when the provided files or their GitHub behavior change.
-Use the skills in skills/ to guide repository tasks. Follow their instructions and verify their results.
 
 ## Validation
 

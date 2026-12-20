@@ -1,6 +1,0 @@
-interface:
-  display_name: "Documentation"
-  short_description: "Maintain end-user documentation"
-
-policy:
-  allow_implicit_invocation: false

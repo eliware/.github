@@ -1,6 +1,0 @@
-interface:
-  display_name: "Repo Map"
-  short_description: "Query and update the repository map with its CLI"
-
-policy:
-  allow_implicit_invocation: false

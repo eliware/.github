@@ -1,6 +1,0 @@
-interface:
-  display_name: "New Issue"
-  short_description: "Create and initialize issues"
-
-policy:
-  allow_implicit_invocation: false

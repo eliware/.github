@@ -36,7 +36,6 @@ Read the [shared files guide](docs/shared-github-files.md) to learn how GitHub u
 Read the [documentation index](docs/README.md) for maintained user guides.
 Read [repository specifications](specs/README.md) for this repository's directives.
 Read [release notes](RELEASE_NOTES.md) for changes by version.
-Read the [new issue skill](skills/new-issue/SKILL.md) for issue creation instructions.
 
 ## Development
 
