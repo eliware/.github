@@ -1,5 +1,13 @@
 # Release Notes
 
+## 23.0.0 — 2026-12-20
+
+### Changed
+
+- Update `@eliware/test` to 23.0.0.
+- Align the scoped `minimatch` override and refresh the lockfile.
+- Use the private profile's installed Node.js and npm for CI validation.
+
 ## 21.0.0 — 2026-12-19
 
 ### Changed
