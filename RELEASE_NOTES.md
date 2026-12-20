@@ -6,7 +6,10 @@
 
 - Update `@eliware/test` to 23.0.0.
 - Align the scoped `minimatch` override and refresh the lockfile.
-- Use the private profile's installed Node.js and npm for CI validation.
+- Use the general profile and repository ID `E-1`.
+- Restore public CI validation with the Ubuntu runner.
+- Move shared skills to the `eliware/skills` repository.
+- Clarify template deployment and GitOps guidance.
 
 ## 21.0.0 — 2026-12-19
 
