@@ -75,9 +75,7 @@
   "eliware": {
     "id": "E-11",
     "apply": [
-      "general",
-      "workspace",
-      "private"
+      "general"
     ]
   },
   "overrides": {

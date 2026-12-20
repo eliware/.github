@@ -1,6 +1,6 @@
 # [![eliware.org](https://eliware.org/logos/brand.png)](https://discord.gg/M6aTR9eTwN)
 
-## @eliware/.github [![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/eliware/.github/blob/main/LICENSE) [![CI](https://github.com/eliware/.github/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/.github/actions/workflows/ci.yaml)
+## @eliware/.github [![License](https://img.shields.io/github/license/eliware/.github)](https://github.com/eliware/.github/blob/main/LICENSE) [![CI](https://github.com/eliware/.github/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/.github/actions/workflows/ci.yaml)
 
 Shared GitHub profile, release checklist template, and repository guidance for Eliware projects.
 
@@ -14,8 +14,6 @@ Shared GitHub profile, release checklist template, and repository guidance for E
 - [Testing](#testing)
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
-- [Skills](#skills)
-- [Communication](#communication)
 - [Support](#support)
 - [Links](#links)
 - [License](#license)
@@ -38,6 +36,7 @@ Read the [shared files guide](docs/shared-github-files.md) to learn how GitHub u
 Read the [documentation index](docs/README.md) for maintained user guides.
 Read [repository specifications](specs/README.md) for this repository's directives.
 Read [release notes](RELEASE_NOTES.md) for changes by version.
+Read the [new issue skill](skills/new-issue/SKILL.md) for issue creation instructions.
 
 ## Development
 
@@ -58,16 +57,6 @@ If a check fails, read the reported rule and file.
 ## Security
 
 Keep credentials, secrets, private data, and runtime state out of Git. The repository is public, but `package.json` sets `private` to `true`, so npm does not publish this package.
-
-## Skills
-
-Use the repository skills in the `skills/` directory for their stated tasks. Read each skill before you follow its instructions.
-
-Use the [new issue skill](skills/new-issue/SKILL.md) to create issues other than release checklist issues.
-
-## Communication
-
-Use repository issues for public questions, bug reports, and work requests. Use the Eliware Discord community for general discussion.
 
 ## Support
 
