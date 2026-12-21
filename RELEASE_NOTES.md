@@ -1,5 +1,11 @@
 # Release Notes
 
+## 24.0.0 — 2026-12-20
+
+### Changed
+
+- Update `@eliware/test` to 24.0.0 and refresh the lockfile.
+
 ## 23.0.0 — 2026-12-20
 
 ### Changed
