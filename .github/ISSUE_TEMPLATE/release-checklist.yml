@@ -5,16 +5,18 @@ body:
   - type: markdown
     attributes:
       value: >-
-        The project dev agent opens this issue at Eli's direction. Eli directs the workflow. Record
-        one candidate SHA at a time and update it after every fix. Repeat affected checks on the new
-        SHA. Keep release scope, candidate SHA, project readiness, and project records in this issue
-        body. Record DBA, Marketing, QA, DevOps, and required GitOps results in separate role
-        comments. Each role creates its comment when its work starts and updates only its own
+        The project dev agent opens this issue at Eli's direction. Eli directs the workflow.
+        Record the latest commit SHA immediately and update it after every change. Record each
+        stage at its actual SHA. Fixes during `codescope all` preserve the completed refactor
+        stage. Keep release scope, candidate SHA, project readiness, and project records in this
+        issue body. Record DBA, Marketing, QA, DevOps, and required GitOps results in separate
+        role comments. Each role creates its comment when its work starts and updates only its own
         comment. This checklist does not authorize publication or deployment. For published
-        packages that are not templates, record full smoke proof for the exact candidate and
-        artifact before project readiness passes. For repositories ending in `-template`, mark
-        deployment and published-artifact smoke as not applicable. Follow the authorized
-        publication workflow for applicable profiles. Do not create a GitOps comment for templates.
+        packages that are not templates, record smoke proof for each affected artifact after the
+        final code change. Keep valid results after changes to documentation or release notes
+        alone. For repositories ending in `-template`, mark deployment and published-artifact
+        smoke as not applicable. Follow the authorized publication workflow for applicable
+        profiles. Do not create a GitOps comment for templates.
 
   - type: textarea
     id: release-scope
@@ -29,10 +31,10 @@ body:
     id: candidate-sha
     attributes:
       label: Candidate SHA
-      description: Add the full pushed SHA after project checks pass. Update it after each fix.
+      description: Record the full current commit SHA. Update it after every change.
       placeholder: Full commit SHA
     validations:
-      required: false
+      required: true
 
   - type: checkboxes
     id: project-readiness
