@@ -4,11 +4,9 @@
 
 ### Changed
 
-- Update `@eliware/test` to 26.0.0 and refresh the lockfile.
-- Remove the validation-only Dev deployment and add notification-only version tags.
-- Require the current commit in release checklists and preserve separate stage results.
-- Use lowercase for the eliware test project name in release notes.
-- Remove platform-specific wording from a prior entry.
+- Update the release checklist to record each stage at its actual commit.
+- Keep the NAS deployment on pushes and add notification-only version tags.
+- Use lowercase official eliware project names in shared docs and the organization profile.
 
 ## 24.0.0 — 2026-12-20
 
@@ -36,7 +34,7 @@
 - Use signed repo-map CLI changes and document rollback and recovery.
 - Set and verify repository stages at skill boundaries.
 - Require the latest declared dependencies during bumps.
-- Restore native CodeScope reviews and clarify refactor applicability.
+- Restore native codescope reviews and clarify refactor applicability.
 - Document singleton Discord smoke verification.
 - Use passing candidate checks across release skills.
 
@@ -97,7 +95,7 @@
 - Add repo-map visibility guidance and verify database writes by row count and saved values.
 - Add examples for issue comments and repo-map queries.
 - Update issue listing guidance to use the CEO report and keep the issue-list skill read-only.
-- Clarify commit, release, issue, refactoring, CodeScope, and repo-map skill workflows.
+- Clarify commit, release, issue, refactoring, codescope, and repo-map skill workflows.
 - Update package metadata and the README to describe the repository skills.
 - Set the package and `@eliware/test` to 18.0.0 and refresh the lockfile.
 
@@ -134,8 +132,8 @@
 
 - Add seven repository skills and a validator for their metadata.
 - Add six skills for role handoffs and open issue lists.
-- Run skill validation in GitHub Actions and both Knit deployment targets.
-- Add the NAS Knit deployment target and run repository checks there.
+- Run skill validation in GitHub Actions and both knit deployment targets.
+- Add the NAS knit deployment target and run repository checks there.
 
 ### Changed
 
@@ -168,7 +166,7 @@
 - Align package metadata and repository directives with Convention 15. Update `@eliware/test` to version 15.0.0 and refresh the dependency lockfile.
 - Update the release checklist for v15. Allow Eli or Operations to start Marketing inspection after project readiness.
 - Expand Marketing checks to cover tracked Markdown files, presentations, links, images, badges, package fields, and repo-map fields. Record metadata sync, prior issues, and the full candidate SHA.
-- Require Operations to send DevOps one handoff after Eli confirms publication. Record the checklist link, repository, version, full candidate SHA, Marketing and QA results, TagIt preflight result, and Eli's publication decision.
+- Require Operations to send DevOps one handoff after Eli confirms publication. Record the checklist link, repository, version, full candidate SHA, Marketing and QA results, tagit preflight result, and Eli's publication decision.
 - Require DevOps to verify the handoff and record the reviewed candidate separately from the release commit and tag target. Record the npm version and workflow result or the GHCR workflow result, image digest, registry digest match, and immutable-digest inspection.
 - Require GitOps to check the candidate and image data. GitOps reports the deployment diff, checks, risks, and proposed action. Eli must accept the exact change before GitOps commits or pushes it.
 - Require each inspection role to report all blockers together. Close the checklist after publication with DevOps when GHCR does not apply, or after rollout with Operations when GHCR applies.
@@ -205,7 +203,7 @@
 - Align package metadata and repository directives with Convention 13.
 - Update `@eliware/test` to version 13 and refresh the npm dependency lockfile.
 - Align the CI workflow with eliware test and use `actions/checkout@v7`.
-- Update the Knit deployment command to pull the configured branch.
+- Update the knit deployment command to pull the configured branch.
 - Update the organization profile heading to “Community.”
 - Align the README and AGENTS.md files with required repository guidance.
 - Restore contributor context and development guidance in AGENTS.md.
