@@ -8,6 +8,7 @@
 - Remove the validation-only Dev deployment and add notification-only version tags.
 - Require the current commit in release checklists and preserve separate stage results.
 - Use lowercase for the eliware test project name in release notes.
+- Remove platform-specific wording from a prior entry.
 
 ## 24.0.0 — 2026-12-20
 
@@ -94,7 +95,7 @@
 - Require exact-candidate smoke proof for published artifacts and define template exceptions.
 - Require behavior checks and blocker resolution before checklist closure.
 - Add repo-map visibility guidance and verify database writes by row count and saved values.
-- Add PowerShell-safe examples for issue comments and repo-map queries.
+- Add examples for issue comments and repo-map queries.
 - Update issue listing guidance to use the CEO report and keep the issue-list skill read-only.
 - Clarify commit, release, issue, refactoring, CodeScope, and repo-map skill workflows.
 - Update package metadata and the README to describe the repository skills.
