@@ -10,7 +10,7 @@ eliware maintains public tools, libraries, and applications.
 
 - [@eliware/discord](https://github.com/eliware/discord): A modular Discord app framework for Node.js with slash commands, localization, and event-driven support.
 - [@eliware/common](https://github.com/eliware/common): Shared native ESM utilities for filesystem access, redaction, logging, paths, process errors, signals, and Snowflake IDs.
-- [knit](https://github.com/eliware/knit): GitHub webhook handling and SSH deployment automation with Discord notifications.
+- [@eliware/knit](https://github.com/eliware/knit): GitHub webhook handling and SSH deployment automation with Discord notifications.
 
 Browse [public Discord framework guides](https://github.com/eliware/discord/tree/main/docs) for setup, usage, configuration, and API details.
 

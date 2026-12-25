@@ -44,7 +44,7 @@ body:
       options:
         - label: Resolve scoped project issues or record each blocker.
         - label: Update required documentation and release notes.
-        - label: Complete required refactoring and codescope checks.
+        - label: Complete required refactoring and `@eliware/codescope` checks.
         - label: Pass `npm test`, CI, and tagit preflight for the candidate SHA.
         - label: Pass smoke for each non-template published profile.
 
@@ -52,9 +52,12 @@ body:
     id: project-records
     attributes:
       label: Project records
-      description: Link checks, codescope SHAs, smoke proof, deployment notes, and blocker issues.
+      description: >-
+        Link checks, `@eliware/codescope` results, smoke proof, deployment notes, and blocker
+        issues.
       placeholder: >-
-        Record the SHA, codescope results, checks, smoke artifact and command, exercised path,
+        Record the SHA, `@eliware/codescope` results, checks, smoke artifact and command,
+        exercised path,
         result, sanitized logs, blockers, GitOps lookup result, deployment notes, and links. For a
         matching deployment, list required ports, configuration, secret names, UID/GID, health,
         and runtime changes, or state that no special deployment changes apply. Never list secret
