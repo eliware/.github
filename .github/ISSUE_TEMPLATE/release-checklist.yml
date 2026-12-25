@@ -11,12 +11,13 @@ body:
         stage. Keep release scope, candidate SHA, project readiness, and project records in this
         issue body. Record DBA, Marketing, QA, DevOps, and required GitOps results in separate
         role comments. Each role creates its comment when its work starts and updates only its own
-        comment. This checklist does not authorize publication or deployment. For published
-        packages that are not templates, record smoke proof for each affected artifact after the
+        comment. Opening a checklist alone grants no authority. Submit it to the COO for release.
+        For published packages that are not templates, record smoke proof for each affected
+        artifact after the
         final code change. Keep valid results after changes to documentation or release notes
         alone. For repositories ending in `-template`, mark deployment and published-artifact
-        smoke as not applicable. Follow the authorized publication workflow for applicable
-        profiles. Do not create a GitOps comment for templates.
+        smoke as not applicable. Keep template workflows. Record the expected registry result
+        when applicable. Do not create a GitOps comment for templates.
 
   - type: textarea
     id: release-scope

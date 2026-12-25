@@ -47,7 +47,7 @@ GitHub then uses the target repository's templates rather than this repository's
 Use the [release checklist template](../.github/ISSUE_TEMPLATE/release-checklist.yml) to record one release candidate.
 
 The project development agent opens the issue at Eli's direction. Eli directs the workflow.
-The checklist does not authorize publication or deployment.
+Opening a checklist alone grants no authority. Submission to the COO grants standing approval after required checks.
 The MySQL `repo_map` database stores each repository's released version, development version, and workflow stage.
 
 Use `repo-map inspect owner/repository --json` to read a record. Replace `owner/repository` with the repository name.
@@ -58,7 +58,7 @@ Use the repo-map CLI to preview changes before applying them.
 3. Record the full current commit SHA immediately. Keep the candidate SHA current while checks remain pending.
 4. Record smoke proof for applicable artifacts at the tested SHA. Keep valid results after documentation or release notes alone.
 5. If the repository name ends in `-template`, mark deployment and artifact smoke as not applicable.
-6. If a template has a published profile, follow its approved publication workflow.
+6. For templates, keep the reference workflows and verify the expected registry result when applicable.
 7. After each change, update the candidate SHA. Keep the actual SHA of each inspection and test in Project records.
 8. Before handoff, verify that the candidate is pushed, all required checks pass, and no blocker remains.
 9. Keep project readiness and records in the issue body. Keep all role results in separate role comments.
@@ -71,7 +71,7 @@ Use the repo-map CLI to preview changes before applying them.
 When `database` applies or Eli requests a DBA check, create a DBA comment.
 When no DBA check applies, state why in Project records.
 When `ghcr-published` applies and a matching deployment exists, create a GitOps comment unless the repository name ends in `-template`.
-When a non-template repository has a matching deployment, record the image digest, Eli's approval, deployment changes, checks, and rollout result in the GitOps comment.
+When a non-template repository has a matching deployment, record the image digest, the standing approval, deployment changes, checks, and rollout result in the GitOps comment.
 When the package has `ghcr-published` and no matching deployment exists, record the lookup result in Project records.
 When a non-template repository has a matching deployment, deploy by digest and record the GitOps commit and resulting `repo_map` stage.
 
