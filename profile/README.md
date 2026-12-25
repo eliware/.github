@@ -1,12 +1,12 @@
 # [![eliware.org](https://eliware.org/logos/brand.png)](https://discord.gg/M6aTR9eTwN)
 
-# Eliware
+# eliware
 
-Eliware builds developer tools and software projects across Node.js libraries, Discord applications, and Model Context Protocol (MCP) tooling.
+eliware builds developer tools and software projects across Node.js libraries, Discord applications, and Model Context Protocol (MCP) tooling.
 
 ## Explore our work
 
-Eliware maintains public tools, libraries, and applications.
+eliware maintains public tools, libraries, and applications.
 
 - [@eliware/discord](https://github.com/eliware/discord): A modular Discord app framework for Node.js with slash commands, localization, and event-driven support.
 - [@eliware/common](https://github.com/eliware/common): Shared native ESM utilities for filesystem access, redaction, logging, paths, process errors, signals, and Snowflake IDs.
@@ -14,7 +14,7 @@ Eliware maintains public tools, libraries, and applications.
 
 Browse [public Discord framework guides](https://github.com/eliware/discord/tree/main/docs) for setup, usage, configuration, and API details.
 
-[Browse all Eliware repositories](https://github.com/orgs/eliware/repositories).
+[Browse all eliware repositories](https://github.com/orgs/eliware/repositories).
 
 ## Community
 
@@ -22,6 +22,6 @@ Browse [public Discord framework guides](https://github.com/eliware/discord/tree
 
 **[eliware.org on Discord](https://discord.gg/M6aTR9eTwN)**
 
-## Find Eliware
+## Find eliware
 
 [eliware.org](https://eliware.org) · [GitHub organization](https://github.com/eliware)

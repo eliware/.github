@@ -1,5 +1,14 @@
 # Release Notes
 
+## 26.0.0 — 2026-12-25
+
+### Changed
+
+- Update `@eliware/test` to 26.0.0 and refresh the lockfile.
+- Remove the validation-only Dev deployment and add notification-only version tags.
+- Require the current commit in release checklists and preserve separate stage results.
+- Use lowercase for the eliware test project name in release notes.
+
 ## 24.0.0 — 2026-12-20
 
 ### Changed
@@ -194,7 +203,7 @@
 
 - Align package metadata and repository directives with Convention 13.
 - Update `@eliware/test` to version 13 and refresh the npm dependency lockfile.
-- Align the CI workflow with Eliware Test and use `actions/checkout@v7`.
+- Align the CI workflow with eliware test and use `actions/checkout@v7`.
 - Update the Knit deployment command to pull the configured branch.
 - Update the organization profile heading to “Community.”
 - Align the README and AGENTS.md files with required repository guidance.

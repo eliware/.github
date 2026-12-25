@@ -1,3 +1,3 @@
 # Documentation
 
-- [Using Eliware shared GitHub files](shared-github-files.md)
+- [Using eliware shared GitHub files](shared-github-files.md)

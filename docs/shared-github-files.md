@@ -1,9 +1,9 @@
-# Using Eliware shared GitHub files
+# Using eliware shared GitHub files
 
 ## Purpose
 
-The public `eliware/.github` repository supplies default community health files for Eliware repositories.
-It also supplies the public Eliware organization profile README.
+The public `eliware/.github` repository supplies default community health files for eliware repositories.
+It also supplies the public eliware organization profile README.
 
 GitHub uses an organization default when a repository does not provide a file of that type.
 GitHub can use these defaults for repositories with any visibility.
@@ -18,7 +18,7 @@ Keep project rules, code, and settings in each target repository.
 This repository currently provides these shared files:
 
 - `.github/ISSUE_TEMPLATE/release-checklist.yml` provides a release checklist template.
-- `profile/README.md` provides the public Eliware organization profile text.
+- `profile/README.md` provides the public eliware organization profile text.
 
 This repository does not provide other default community health files.
 
@@ -83,7 +83,7 @@ If the target repository needs a project-specific release checklist, maintain th
 
 ## View the organization profile
 
-GitHub shows `profile/README.md` on the public Eliware organization Overview page.
+GitHub shows `profile/README.md` on the public eliware organization Overview page.
 The README must remain in the `profile/` folder of this public repository.
 GitHub shows the public profile after a maintainer commits the file to the default branch.
 

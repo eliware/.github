@@ -2,7 +2,7 @@
 
 ## @eliware/.github [![License](https://img.shields.io/github/license/eliware/.github)](https://github.com/eliware/.github/blob/main/LICENSE) [![CI](https://github.com/eliware/.github/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/.github/actions/workflows/ci.yaml)
 
-Shared GitHub profile, release checklist template, and repository guidance for Eliware projects.
+Shared GitHub profile, release checklist template, and repository guidance for eliware projects.
 
 ## Table of Contents
 
@@ -20,7 +20,7 @@ Shared GitHub profile, release checklist template, and repository guidance for E
 
 ## Features
 
-This repository provides a shared GitHub profile, a release checklist template, and repository guidance for Eliware projects.
+This repository provides a shared GitHub profile, a release checklist template, and repository guidance for eliware projects.
 
 ## Requirements
 

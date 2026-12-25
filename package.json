@@ -1,8 +1,8 @@
 {
   "name": "@eliware/.github",
-  "version": "24.0.0",
+  "version": "26.0.0",
   "type": "module",
-  "description": "Shared GitHub profile, release checklist template, and repository guidance for Eliware projects.",
+  "description": "Shared GitHub profile, release checklist template, and repository guidance for eliware projects.",
   "keywords": [
     "github",
     "organization-profile",
@@ -23,7 +23,7 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "@eliware/test": "^24.0.0",
+    "@eliware/test": "^26.0.0",
     "yaml": "^2.9.1"
   },
   "jest": {
@@ -81,7 +81,7 @@
   "overrides": {
     "@eliware/test": {
       "glob": "14.0.9",
-      "minimatch": "11.0.19"
+      "minimatch": "11.0.23"
     }
   }
 }

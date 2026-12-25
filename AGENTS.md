@@ -2,7 +2,7 @@
 
 ## Project
 
-This repository supplies shared GitHub community health files and the Eliware organization profile. Eliware maintains this repository.
+This repository supplies shared GitHub community health files and the eliware organization profile. eliware maintains this repository.
 
 ## Scope and boundaries
 
