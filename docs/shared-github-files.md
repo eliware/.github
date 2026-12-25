@@ -60,7 +60,7 @@ Use the repo-map CLI to preview changes before applying them.
 5. If the repository name ends in `-template`, mark deployment and artifact smoke as not applicable.
 6. If a template has a published profile, follow its approved publication workflow.
 7. After each change, update the candidate SHA. Keep the actual SHA of each inspection and test in Project records.
-8. Before handoff, verify the pushed candidate, required checks and blocker status under the [inspection policy](https://github.com/eliware/skills/blob/main/docs/inspection-policy.md#preserve-completed-stages).
+8. Before handoff, verify that the candidate is pushed, all required checks pass, and no blocker remains.
 9. Keep project readiness and records in the issue body. Keep all role results in separate role comments.
 10. When DBA checks apply, create the DBA comment when that work starts and record its result there.
 11. Start Marketing after project readiness and required DBA sign-off pass for the candidate.

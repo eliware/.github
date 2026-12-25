@@ -7,6 +7,7 @@
 - Update the release checklist to record each stage at its actual commit.
 - Keep the NAS deployment on pushes and add notification-only version tags.
 - Use lowercase scoped names for eliware projects in shared docs and the organization profile.
+- Remove private policy links from public release handoff guidance.
 
 ## 24.0.0 — 2026-12-20
 
