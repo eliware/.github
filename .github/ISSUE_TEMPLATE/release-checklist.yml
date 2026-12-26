@@ -1,6 +1,6 @@
 name: Release checklist
 description: Record one candidate through checks, publication, and any required deployment.
-title: "Release checklist: "
+title: "Release checklist: draft "
 body:
   - type: markdown
     attributes:
@@ -14,9 +14,8 @@ body:
         Each role creates its own comment at the start and updates only that comment.
         Submit the checklist to the COO for release. The checklist alone grants no authority.
         For published packages that are not templates, record smoke proof for each affected
-        artifact after the
-        final code change. Keep valid results after changes to documentation or release notes
-        alone. For repositories ending in `-template`, mark deployment and published-artifact
+        artifact after the final code change. Keep valid results after changes to documentation
+        or release notes alone. For `-template` repositories, mark deployment and artifact
         smoke as not applicable. Keep template workflows. Record the expected registry result
         when applicable. Do not create a GitOps comment for templates.
 
@@ -46,8 +45,9 @@ body:
       options:
         - label: Complete the bump and approved chores.
         - label: Check conventions separately.
-        - label: Close all issues in the release scope.
-        - label: Complete `codescope all` and then applicable `codescope refactor`.
+        - label: Close all development issues in scope.
+        - label: Complete `codescope all`.
+        - label: Complete `codescope refactor` or document why it does not apply.
         - label: Update required documentation and release notes.
         - label: Pass `npm test`, CI, and tagit preflight for the candidate SHA.
         - label: Pass smoke for each non-template published profile.
@@ -68,10 +68,15 @@ body:
     validations:
       required: true
 
+  - type: textarea
+    id: release-handoff
+    attributes:
+      label: Release handoff
+      description: Link each issue to its later checks, owner, target and required proof.
+      placeholder: Record pending reviews, publication, deployment, recovery and live checks.
   - type: markdown
     attributes:
       value: >-
-        Keep this issue open while a required check or blocker remains. For releases with a matching
-        GitOps deployment, GitOps updates the `repo_map` stage to `complete`, records deployment
-        results in its role comment, and closes this issue. For other releases, DevOps sets the
-        stage to `complete`, records publication results in its role comment, and closes this issue.
+        Keep this issue open through all applicable checks. When deployment applies, verify
+        every target before closure. Without deployment, DevOps verifies the release and required
+        publication before closure.

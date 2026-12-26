@@ -52,7 +52,7 @@ Apply the [development scope](https://github.com/eliware/skills/blob/main/skills
 Use the [release checklist template](../.github/ISSUE_TEMPLATE/release-checklist.yml) to record one release candidate.
 
 Before the `bump` step, the COO finds or opens one draft for each repository and cycle.
-The developer updates that issue through finalization. Record the version after the `bump` step confirms it.
+The COO records progress until the developer finalizes the same issue. Record the version after the `bump` step confirms it.
 Opening a checklist alone grants no authority. Submission to the COO grants standing approval after required checks.
 The MySQL `repo_map` database stores each repository's released version, development version, and workflow stage.
 
@@ -71,7 +71,7 @@ Use the repo-map CLI to preview changes before applying them.
 10. When DBA checks apply, create the DBA comment when that work starts and record its result there.
 11. Start Marketing after project readiness and required DBA sign-off pass for the candidate.
 12. Start QA after Marketing passes for the same candidate.
-13. Publish only after Eli authorizes the repository, version, candidate, and release action.
+13. Verify the submitted candidate and applicable approvals under the [release procedure](https://github.com/eliware/ceo/blob/main/docs/unattended-operations.md#complete-usual-releases).
 14. Record publication results in the DevOps comment.
 
 When `database` applies or Eli requests a DBA check, create a DBA comment.
@@ -83,7 +83,7 @@ When a non-template repository has a matching deployment, deploy by digest and r
 
 Keep the issue open while any required check or blocker remains.
 When a non-template repository has a matching deployment, GitOps sets the `repo_map` stage to `complete` and closes the issue after deployment passes.
-When deployment does not apply, DevOps sets the stage to `complete` and closes the issue after publication passes.
+When deployment does not apply, DevOps verifies the release and applicable publication before closure.
 When GitHub does not offer the checklist, check for a template or template configuration in the target repository.
 If the target repository needs a project-specific release checklist, maintain that checklist in the target repository.
 
