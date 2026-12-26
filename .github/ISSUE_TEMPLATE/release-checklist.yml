@@ -5,13 +5,13 @@ body:
   - type: markdown
     attributes:
       value: >-
-        The project dev agent opens this issue at Eli's direction. Eli directs the workflow.
+        The project developer opens this issue after documentation and release notes.
         Record the latest commit SHA immediately and update it after every change. Record each
-        stage at its actual SHA. Fixes during `codescope all` preserve the completed refactor
-        stage. Keep release scope, candidate SHA, project readiness, and project records in this
-        issue body. Record DBA, Marketing, QA, DevOps, and required GitOps results in separate
-        role comments. Each role creates its comment when its work starts and updates only its own
-        comment. Opening a checklist alone grants no authority. Submit it to the COO for release.
+        stage at its actual SHA. Verified fixes during refactoring preserve the earlier
+        `codescope all` pass. Keep the scope, candidate SHA, readiness and records in this issue.
+        Record DBA, Marketing, QA, DevOps and applicable GitOps results in separate role comments.
+        Each role creates its own comment at the start and updates only that comment.
+        Submit the checklist to the COO for release. The checklist alone grants no authority.
         For published packages that are not templates, record smoke proof for each affected
         artifact after the
         final code change. Keep valid results after changes to documentation or release notes
@@ -43,9 +43,9 @@ body:
       label: Project readiness
       description: Complete project checks before DBA, Marketing, or QA starts.
       options:
-        - label: Resolve scoped project issues or record each blocker.
+        - label: Close all issues in the release scope.
+        - label: Complete `codescope all` and then applicable `codescope refactor`.
         - label: Update required documentation and release notes.
-        - label: Complete required refactoring and `@eliware/codescope` checks.
         - label: Pass `npm test`, CI, and tagit preflight for the candidate SHA.
         - label: Pass smoke for each non-template published profile.
 
