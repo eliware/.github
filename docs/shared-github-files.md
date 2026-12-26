@@ -42,11 +42,17 @@ Keep project-specific rules in the target repository.
 For a local issue template, add a valid template or `config.yml` to the target repository's `.github/ISSUE_TEMPLATE/` folder.
 GitHub then uses the target repository's templates rather than this repository's templates.
 
+## Use the development template
+
+Use the [development template](../.github/ISSUE_TEMPLATE/development.yml) for features, bugs and chores.
+Apply the [development scope](https://github.com/eliware/skills/blob/main/skills/new-issue/SKILL.md#separate-development-from-release-work).
+
 ## Use the release checklist
 
 Use the [release checklist template](../.github/ISSUE_TEMPLATE/release-checklist.yml) to record one release candidate.
 
-The project development agent opens the issue at Eli's direction. Eli directs the workflow.
+Before the `bump` step, the COO finds or opens one draft for each repository and cycle.
+The developer updates that issue through finalization. Record the version after the `bump` step confirms it.
 Opening a checklist alone grants no authority. Submission to the COO grants standing approval after required checks.
 The MySQL `repo_map` database stores each repository's released version, development version, and workflow stage.
 

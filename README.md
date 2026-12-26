@@ -20,7 +20,7 @@ Shared GitHub profile, release checklist template, and repository guidance for e
 
 ## Features
 
-This repository provides a shared GitHub profile, a release checklist template, and repository guidance for eliware projects.
+This repository provides a shared GitHub profile, development and release forms, and repository guidance for eliware projects.
 
 ## Requirements
 

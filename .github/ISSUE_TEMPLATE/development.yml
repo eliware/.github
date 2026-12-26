@@ -1,0 +1,22 @@
+name: Development
+description: Describe features, bug fixes or chores with development checks.
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Keep reviews, publication, deployment and live checks on the release checklist.
+        A development issue can close while the checklist remains open.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Expected change
+      description: Describe the problem and expected behavior in this repository.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Development checks
+      description: List observable results the developer can verify before release reviews start.
+    validations:
+      required: true

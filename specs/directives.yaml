@@ -5,6 +5,7 @@ directives:
     dos:
       - This repository supplies GitHub community health files and the eliware organization profile.
       - Keep shared files general.
+      - Provide separate forms for development and the full release cycle.
       - Let each target repository set its project rules, code, and settings.
       - Link to the eliware repository that defines each rule or process.
       - Keep project rules with the project's code and settings.

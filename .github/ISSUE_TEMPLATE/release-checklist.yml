@@ -5,7 +5,8 @@ body:
   - type: markdown
     attributes:
       value: >-
-        The project developer opens this issue after documentation and release notes.
+        The COO opens one draft per repository and cycle before the bump. Record pending
+        versions as pending. Keep this issue through finalization and release.
         Record the latest commit SHA immediately and update it after every change. Record each
         stage at its actual SHA. Verified fixes during refactoring preserve the earlier
         `codescope all` pass. Keep the scope, candidate SHA, readiness and records in this issue.
@@ -43,6 +44,8 @@ body:
       label: Project readiness
       description: Complete project checks before DBA, Marketing, or QA starts.
       options:
+        - label: Complete the bump and approved chores.
+        - label: Check conventions separately.
         - label: Close all issues in the release scope.
         - label: Complete `codescope all` and then applicable `codescope refactor`.
         - label: Update required documentation and release notes.
@@ -54,8 +57,7 @@ body:
     attributes:
       label: Project records
       description: >-
-        Link checks, `@eliware/codescope` results, smoke proof, deployment notes, and blocker
-        issues.
+        Record the starting SHA, issue links and planned checks. Add results as work proceeds.
       placeholder: >-
         Record the SHA, `@eliware/codescope` results, checks, smoke artifact and command,
         exercised path,
