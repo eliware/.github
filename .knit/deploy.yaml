@@ -1,0 +1,14 @@
+version: 1
+on:
+  push:
+    deployments:
+      - target: nas
+        cwd: /eliware/.github
+        timeoutMs: 300000
+        commands:
+          - git pull
+          - npm ci
+          - npm test
+  tags:
+    v*:
+      deployments: []
